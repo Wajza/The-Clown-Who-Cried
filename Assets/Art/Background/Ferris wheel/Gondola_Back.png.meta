@@ -1,0 +1,1287 @@
+fileFormatVersion: 2
+guid: 07630a8c3e14c67408e77eb3a1bbc02b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7674392129723481622
+    second: Gondola_Back_0
+  - first:
+      213: 8094765700594915183
+    second: Gondola_Back_1
+  - first:
+      213: 8766255070397591027
+    second: Gondola_Back_2
+  - first:
+      213: 5781389883895697822
+    second: Gondola_Back_3
+  - first:
+      213: 6115212201383301865
+    second: Gondola_Back_4
+  - first:
+      213: -5445304397672609057
+    second: Gondola_Back_5
+  - first:
+      213: 8130342776184510083
+    second: Gondola_Back_6
+  - first:
+      213: -2284008494356280406
+    second: Gondola_Back_7
+  - first:
+      213: 3831582863675925238
+    second: Gondola_Back_8
+  - first:
+      213: 4762868914597216532
+    second: Gondola_Back_9
+  - first:
+      213: -9074708176990106487
+    second: Gondola_Back_10
+  - first:
+      213: -6520736011677736659
+    second: Gondola_Back_11
+  - first:
+      213: -8824554703764687740
+    second: Gondola_Back_12
+  - first:
+      213: -5122977453423461450
+    second: Gondola_Back_13
+  - first:
+      213: -4861090575793784689
+    second: Gondola_Back_14
+  - first:
+      213: 8963674555200301121
+    second: Gondola_Back_15
+  - first:
+      213: -3432737992218489865
+    second: Gondola_Back_16
+  - first:
+      213: 8259687636410561232
+    second: Gondola_Back_17
+  - first:
+      213: 4942002137063266364
+    second: Gondola_Back_18
+  - first:
+      213: 302480803293674477
+    second: Gondola_Back_19
+  - first:
+      213: 3991533579781087646
+    second: Gondola_Back_20
+  - first:
+      213: -6802002974730411054
+    second: Gondola_Back_21
+  - first:
+      213: -2691930656553051663
+    second: Gondola_Back_22
+  - first:
+      213: -1756114814519205271
+    second: Gondola_Back_23
+  - first:
+      213: 4574234655126541746
+    second: Gondola_Back_24
+  - first:
+      213: -4990782893033021920
+    second: Gondola_Back_25
+  - first:
+      213: 8188641338901028480
+    second: Gondola_Back_26
+  - first:
+      213: -2781508604994991933
+    second: Gondola_Back_27
+  - first:
+      213: 8713265080711446099
+    second: Gondola_Back_28
+  - first:
+      213: 6181251185583615537
+    second: Gondola_Back_29
+  - first:
+      213: 620508017146829796
+    second: Gondola_Back_30
+  - first:
+      213: 5390268954567473602
+    second: Gondola_Back_31
+  - first:
+      213: -6188202193546254136
+    second: Gondola_Back_32
+  - first:
+      213: -7513946379180971011
+    second: Gondola_Back_33
+  - first:
+      213: -3981951897571061795
+    second: Gondola_Back_34
+  - first:
+      213: 9136475931049955607
+    second: Gondola_Back_35
+  - first:
+      213: 3076607872301054278
+    second: Gondola_Back_36
+  - first:
+      213: -7080452815638190225
+    second: Gondola_Back_37
+  - first:
+      213: -4025850874154872979
+    second: Gondola_Back_38
+  - first:
+      213: 7987478171513848258
+    second: Gondola_Back_39
+  - first:
+      213: 1711717550018663228
+    second: Gondola_Back_40
+  - first:
+      213: 8958068073495805242
+    second: Gondola_Back_41
+  - first:
+      213: -5587801328596860115
+    second: Gondola_Back_42
+  - first:
+      213: 5074035882993442359
+    second: Gondola_Back_43
+  - first:
+      213: 3364227339983444070
+    second: Gondola_Back_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gondola_Back_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 744
+        height: 970
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61eb8373bfae08a60800000000000000
+      internalID: 7674392129723481622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_1
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 865
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67d9fb4482665070800000000000000
+      internalID: 8094765700594915183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_2
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 855
+        width: 46
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fde3897a8ef7a970800000000000000
+      internalID: 8766255070397591027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_3
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 853
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91d3a1e77f9b3050800000000000000
+      internalID: 5781389883895697822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_4
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 645
+        width: 139
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e2169de8199dd450800000000000000
+      internalID: 6115212201383301865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_5
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 635
+        width: 52
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda0ad230846e64b0800000000000000
+      internalID: -5445304397672609057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_6
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 679
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38614a4bda7c4d070800000000000000
+      internalID: 8130342776184510083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_7
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 651
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab4be520629d40e0800000000000000
+      internalID: -2284008494356280406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_8
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 623
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2a0ec50548c2530800000000000000
+      internalID: 3831582863675925238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_9
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 438
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41141560b0c191240800000000000000
+      internalID: 4762868914597216532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_10
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 427
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c0c2e2ef8201280800000000000000
+      internalID: -9074708176990106487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_11
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 209
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21e9dd4521b185a0800000000000000
+      internalID: -6520736011677736659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_12
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 141
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4847a1d5042e88580800000000000000
+      internalID: -8824554703764687740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_13
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 135
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbfb58162787e8b0800000000000000
+      internalID: -5122977453423461450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_14
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 125
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88ffc060efe98cb0800000000000000
+      internalID: -4861090575793784689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_15
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 123
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148ebe0348e556c70800000000000000
+      internalID: 8963674555200301121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_16
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 93
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb44d6cbf67c50d0800000000000000
+      internalID: -3432737992218489865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_17
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 98
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2ffe3c42e40a270800000000000000
+      internalID: 8259687636410561232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_18
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 83
+        width: 10
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3890e282c4859440800000000000000
+      internalID: 4942002137063266364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_19
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 61
+        width: 61
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: debb1bf10b0a23400800000000000000
+      internalID: 302480803293674477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_20
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 102
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9125eb84a6c46730800000000000000
+      internalID: 3991533579781087646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_21
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 61
+        width: 53
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d32b02455e6a91a0800000000000000
+      internalID: -6802002974730411054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_22
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 102
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9db20945754aad0800000000000000
+      internalID: -2691930656553051663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_23
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 75
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96228c761e601a7e0800000000000000
+      internalID: -1756114814519205271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_24
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 45
+        width: 155
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5591afe22fa7f30800000000000000
+      internalID: 4574234655126541746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_25
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 85
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e9bada66d2dbab0800000000000000
+      internalID: -4990782893033021920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_26
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 79
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e564699e5e3a170800000000000000
+      internalID: 8188641338901028480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_27
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 85
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c8c49b29a81669d0800000000000000
+      internalID: -2781508604994991933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_28
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 80
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35efe911d6cbbe870800000000000000
+      internalID: 8713265080711446099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_29
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 67
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e6c20243738c550800000000000000
+      internalID: 6181251185583615537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_30
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 79
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb915601cc7c9800800000000000000
+      internalID: 620508017146829796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_31
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 71
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c97fc82e051eca40800000000000000
+      internalID: 5390268954567473602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_32
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 65
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8e16734e61f1aa0800000000000000
+      internalID: -6188202193546254136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_33
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 63
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbe597249919b790800000000000000
+      internalID: -7513946379180971011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_34
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 69
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf8590b8d34db8c0800000000000000
+      internalID: -3981951897571061795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_35
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 65
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7119321c3784bce70800000000000000
+      internalID: 9136475931049955607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_36
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 63
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649bcad2f8e42ba20800000000000000
+      internalID: 3076607872301054278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_37
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 37
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67a8f29dad2dbd90800000000000000
+      internalID: -7080452815638190225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_38
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 43
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f8d47b5fd4128c0800000000000000
+      internalID: -4025850874154872979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_39
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 45
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c10548d31939de60800000000000000
+      internalID: 7987478171513848258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_40
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c331aacea0e31c710800000000000000
+      internalID: 1711717550018663228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_41
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 40
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d3c727373715c70800000000000000
+      internalID: 8958068073495805242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_42
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 45
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23478d0c442472b0800000000000000
+      internalID: -5587801328596860115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_43
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 25
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ed86f80c89a6640800000000000000
+      internalID: 5074035882993442359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gondola_Back_44
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 23
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668de57f0f220be20800000000000000
+      internalID: 3364227339983444070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gondola_Back_0: 7674392129723481622
+      Gondola_Back_1: 8094765700594915183
+      Gondola_Back_10: -9074708176990106487
+      Gondola_Back_11: -6520736011677736659
+      Gondola_Back_12: -8824554703764687740
+      Gondola_Back_13: -5122977453423461450
+      Gondola_Back_14: -4861090575793784689
+      Gondola_Back_15: 8963674555200301121
+      Gondola_Back_16: -3432737992218489865
+      Gondola_Back_17: 8259687636410561232
+      Gondola_Back_18: 4942002137063266364
+      Gondola_Back_19: 302480803293674477
+      Gondola_Back_2: 8766255070397591027
+      Gondola_Back_20: 3991533579781087646
+      Gondola_Back_21: -6802002974730411054
+      Gondola_Back_22: -2691930656553051663
+      Gondola_Back_23: -1756114814519205271
+      Gondola_Back_24: 4574234655126541746
+      Gondola_Back_25: -4990782893033021920
+      Gondola_Back_26: 8188641338901028480
+      Gondola_Back_27: -2781508604994991933
+      Gondola_Back_28: 8713265080711446099
+      Gondola_Back_29: 6181251185583615537
+      Gondola_Back_3: 5781389883895697822
+      Gondola_Back_30: 620508017146829796
+      Gondola_Back_31: 5390268954567473602
+      Gondola_Back_32: -6188202193546254136
+      Gondola_Back_33: -7513946379180971011
+      Gondola_Back_34: -3981951897571061795
+      Gondola_Back_35: 9136475931049955607
+      Gondola_Back_36: 3076607872301054278
+      Gondola_Back_37: -7080452815638190225
+      Gondola_Back_38: -4025850874154872979
+      Gondola_Back_39: 7987478171513848258
+      Gondola_Back_4: 6115212201383301865
+      Gondola_Back_40: 1711717550018663228
+      Gondola_Back_41: 8958068073495805242
+      Gondola_Back_42: -5587801328596860115
+      Gondola_Back_43: 5074035882993442359
+      Gondola_Back_44: 3364227339983444070
+      Gondola_Back_5: -5445304397672609057
+      Gondola_Back_6: 8130342776184510083
+      Gondola_Back_7: -2284008494356280406
+      Gondola_Back_8: 3831582863675925238
+      Gondola_Back_9: 4762868914597216532
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
