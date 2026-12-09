@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: dd2b1e7827fe9c442921547c3a8d80fa, type: 2}
-    text: What timing! You're in the show!
+    text: 'What timing! You''re in the show!'
+  - speaker: {fileID: 0}
+    text: '(The crowd roars with laughter, right on cue. But Pip notices it never reaches their eyes.)'
   choices: []
   setFlagWhenFinished: 

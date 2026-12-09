@@ -82,7 +82,7 @@ public class StarCoin : MonoBehaviour
         IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
         if (target != null)
         {
-            var info = new DamageInfo(_data.Damage, _data.Direction * _data.Knockback, hit.point, _data.Owner);
+            var info = new DamageInfo(_data.Damage, _data.Direction * _data.Knockback, hit.point, _data.Owner, DamageType.Coin);
             target.TakeDamage(info);
         }
 

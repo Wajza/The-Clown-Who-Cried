@@ -15,3 +15,6 @@ MonoBehaviour:
   displayName: Mayor (test)
   portrait: {fileID: 0}
   nameColor: {r: 1, g: 0.8, b: 0.4, a: 1}
+  voiceSound: voice_no
+  voicePitch: 0.8
+  voiceVolume: 0.6

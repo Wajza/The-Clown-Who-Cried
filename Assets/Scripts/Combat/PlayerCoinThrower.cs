@@ -115,7 +115,6 @@ public class PlayerCoinThrower : MonoBehaviour
 
         if (coinPrefab == null)
         {
-            Debug.LogError("PlayerCoinThrower: assign the Star Coin prefab.", this);
             enabled = false;
             return;
         }

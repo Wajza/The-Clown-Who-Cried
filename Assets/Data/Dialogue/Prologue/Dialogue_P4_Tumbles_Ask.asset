@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 3a7b47a646b2fc44cb980f29f9e73ead, type: 2}
-    text: So you want to ride the train? First, a little reflex check.
+    text: 'Off to see the doctor? The doctor''s gone digging for some dusty old book, and asked me to check your reflexes first.'
+  - speaker: {fileID: 0}
+    text: '(Old Tumbles taps Pip''s knee with a squeaky mallet. SQUEAK! Her leg kicks.)'
   - speaker: {fileID: 11400000, guid: 3a7b47a646b2fc44cb980f29f9e73ead, type: 2}
-    text: Take my old mallet. Smash all five pots, and mind the spikes!
+    text: 'Good! Now you try. Take my old mallet. Smash all five pots, and mind the spikes!'
   - speaker: {fileID: 11400000, guid: 3a7b47a646b2fc44cb980f29f9e73ead, type: 2}
     text: 'Tip: swing DOWN onto the last pot to bounce right over them.'
   choices: []

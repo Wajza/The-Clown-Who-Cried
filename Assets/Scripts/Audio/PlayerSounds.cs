@@ -5,7 +5,7 @@ using UnityEngine;
 /// the matching sound; their scripts don't know it exists.
 ///
 ///   PlayerController   Jumped -> jump; DashingChanged(true) -> dash; GroundedChanged (after a jump/fall) -> land
-///   PlayerHealth       StarLost -> star lost; OnDeath -> death; ShieldChanged(true) -> shield
+///   PlayerHealth       StarLost -> star lost; OnDeath -> death; ShieldChanged(true) -> shield; ShieldChanged(false) -> balloon pop
 ///   PlayerMallet       SwingStarted -> swing; HitLanded -> hit; Pogoed -> pogo
 ///   PlayerCoinThrower  CoinsThrown -> coin throw
 ///   TearGauge          TearBurstReleased -> tear burst; GaugeChanged (becomes full) -> tear full
@@ -131,7 +131,13 @@ public class PlayerSounds : MonoBehaviour
     private static void OnDashingChanged(bool dashing) { if (dashing) AudioManager.Play(SoundIds.Dash); }
     private static void OnStarLost() => AudioManager.Play(SoundIds.StarLost);
     private static void OnDeath() => AudioManager.Play(SoundIds.Death);
-    private static void OnShieldChanged(bool on) { if (on) AudioManager.Play(SoundIds.Shield); }
+    private void OnShieldChanged(bool on)
+    {
+        if (on)
+            AudioManager.Play(SoundIds.Shield);
+        else if (_health != null && !_health.IsDead)
+            AudioManager.Play(SoundIds.BalloonPop); // The shield balloon pops when it takes a hit.
+    }
     private static void OnSwing(SwingDirection direction) => AudioManager.Play(SoundIds.Swing);
     private static void OnHitLanded(IDamageable target, DamageInfo info) => AudioManager.Play(SoundIds.Hit);
     private static void OnPogo() => AudioManager.Play(SoundIds.Pogo);

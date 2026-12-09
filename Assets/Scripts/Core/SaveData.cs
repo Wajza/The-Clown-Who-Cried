@@ -44,6 +44,9 @@ public class SaveData
     /// <summary>IDs of the torn journal pages Pip has found (Part 4).</summary>
     public List<string> journalPageIds = new List<string>();
 
+    /// <summary>Found pages Pip hasn't read in the Journal yet (they show as NEW!).</summary>
+    public List<string> unreadJournalPageIds = new List<string>();
+
     /// <summary>Extra max Smile Stars from story rewards, e.g. +1 for beating Chortle (Part 8). Not from fragments.</summary>
     public int bonusSmileStars;
 

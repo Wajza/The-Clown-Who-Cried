@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c04e0abaf4718f04692db3b380931a75, type: 3}
   m_Name: Speaker_PostmasterPun
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSpeaker
-  displayName: Postmaster Pun
+  displayName: Nib
   portrait: {fileID: 0}
   nameColor: {r: 0.7, g: 0.9, b: 0.6, a: 1}
+  voiceSound: voice_na
+  voicePitch: 1.2
+  voiceVolume: 0.6

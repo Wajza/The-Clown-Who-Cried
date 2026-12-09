@@ -66,6 +66,8 @@ public class PlayerBlueSight : MonoBehaviour
     private void Awake()
     {
         _controller = GetComponent<PlayerController>();
+        if (GetComponent<BlueSightFx>() == null)
+            gameObject.AddComponent<BlueSightFx>(); // The ripple, glow and hum (Feel/BlueSightFx).
     }
 
     private void OnEnable()

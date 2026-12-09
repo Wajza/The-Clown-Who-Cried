@@ -46,7 +46,6 @@ public class PlayerSquashStretch : MonoBehaviour
 
         if (visual == null || visual == transform)
         {
-            Debug.LogWarning("PlayerSquashStretch: put Pip's sprite on a child object and assign it as Visual. Disabled for now.", this);
             enabled = false;
             return;
         }

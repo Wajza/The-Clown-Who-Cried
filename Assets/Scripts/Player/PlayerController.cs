@@ -143,9 +143,6 @@ public class PlayerController : MonoBehaviour
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
-        if (groundCheck == null)
-            Debug.LogError("PlayerController: assign the Ground Check transform.", this);
     }
 
     private void OnEnable()
@@ -154,7 +151,6 @@ public class PlayerController : MonoBehaviour
 
         if (inputActions == null)
         {
-            Debug.LogError("PlayerController: assign the PlayerControls Input Actions asset.", this);
             enabled = false;
             return;
         }

@@ -40,6 +40,9 @@ public class PieSlinger : EnemyBase
 
     private bool _nextIsArc;
 
+    protected override string DefaultWarnSound => SoundIds.PieWindup;
+    protected override string DefaultAttackSound => SoundIds.PieThrow;
+
     protected override IEnumerator Behaviour()
     {
         while (true)
@@ -57,6 +60,7 @@ public class PieSlinger : EnemyBase
             {
                 Face(DirectionToPlayer); // Turn again in case Pip jumped over during the wind-up.
                 ThrowPie();
+                PlayAttackSound();
             }
 
             yield return new WaitForSeconds(cooldown);

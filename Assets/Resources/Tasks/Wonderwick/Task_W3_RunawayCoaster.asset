@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   id: w3_runaway_coaster
   title: Runaway Coaster
-  description: The coaster is out of control! Stop it before it's too late.
+  description: Bolt's coaster is out of control! Stop it before it's too late.
   objectives:
   - {fileID: 11400000, guid: e1ec4d9da3ee82748a9828a78b4c801a, type: 2}
   - {fileID: 11400000, guid: 8fd5e57293d125e4c8d0f359d77bfa20, type: 2}

@@ -35,6 +35,9 @@ public class WhoopeeWobbler : EnemyBase
     [SerializeField, Min(0f), Tooltip("Bounce height (tiles) when he lands on Pip.")]
     private float bounceOffPipHeight = 1.5f;
 
+    protected override string DefaultWarnSound => SoundIds.WobblerWobble;
+    protected override string DefaultAttackSound => SoundIds.WobblerHop;
+
     protected override IEnumerator Behaviour()
     {
         while (true)
@@ -53,6 +56,8 @@ public class WhoopeeWobbler : EnemyBase
             yield return Warn(wobbleTime);
 
             Hop(direction);
+            PlayAttackSound();
+            Fx.Dust(Feet, 5, 0.8f);
 
             // Wait until we've left the ground, then until we land again (with a safety timeout).
             float timeout = Time.time + 2f;
@@ -62,6 +67,7 @@ public class WhoopeeWobbler : EnemyBase
 
             // Stop sliding after landing.
             Body.linearVelocity = new Vector2(0f, Body.linearVelocity.y);
+            Fx.Dust(Feet, 8); // Thump.
             yield return new WaitForSeconds(restTime);
         }
     }

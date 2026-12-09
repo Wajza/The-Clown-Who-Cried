@@ -149,6 +149,19 @@ public class TaskManager : MonoBehaviour
         SaveIfWanted();
     }
 
+    /// <summary>
+    /// True once Pip has been given the task (running, finished, or failed and waiting for a retry).
+    /// Only these tasks are written in the Journal.
+    /// </summary>
+    public static bool IsUnlocked(TaskData task)
+    {
+        SaveData save = CurrentSave;
+        if (task == null || save == null)
+            return false;
+        return save.HasFlag(task.KnownFlag) || save.HasFlag(task.ActiveFlag) || IsCompleted(task) ||
+               save.activeTasks.Exists(p => p.taskId == task.id);
+    }
+
     /// <summary>Every task TaskManager knows (all of Resources/Tasks). Used by the Journal's Task Board.</summary>
     public IEnumerable<TaskData> AllTasks
     {
@@ -181,6 +194,7 @@ public class TaskManager : MonoBehaviour
         var progress = new TaskProgress { taskId = task.id, step = 0 };
         save.activeTasks.Add(progress);
         save.SetFlag(task.ActiveFlag);
+        save.SetFlag(task.KnownFlag); // From now on the task is in Pip's Journal.
         AddRunning(task, progress);
         UnlockAbilities(task.unlockOnStart); // e.g. P4 hands Pip the mallet.
 
@@ -188,8 +202,7 @@ public class TaskManager : MonoBehaviour
 
         if (task.objectives.Count == 0)
         {
-            Debug.LogWarning($"TaskManager: task '{task.id}' has no objectives, so it's finished at once.", task);
-            Complete(task);
+            Complete(task); // No objectives, so it's finished at once.
             return true;
         }
 
@@ -268,8 +281,7 @@ public class TaskManager : MonoBehaviour
 
         if (objective == null)
         {
-            Debug.LogWarning($"TaskManager: task '{task.id}' has an empty objective slot (step {step + 1}); skipping it.", task);
-            OnObjectiveDone(task, step);
+            OnObjectiveDone(task, step); // Empty objective slot: skip it.
             return;
         }
 
@@ -338,8 +350,18 @@ public class TaskManager : MonoBehaviour
         save.SetFlag(task.DoneFlag);
         save.SetFlag(task.setFlagWhenComplete);
         UnlockAbilities(task.unlockOnComplete); // e.g. W3 rewards Juggle Shot.
+        if (task.giveShieldOnComplete)
+        {
+            PlayerHealth health = PlayerController.Current != null ? PlayerController.Current.GetComponent<PlayerHealth>() : null;
+            if (health != null)
+                health.GiveShield(); // e.g. P3: Balloon Betty's thank-you balloon.
+        }
 
         GameEvents.RaiseTaskCompleted(task);
+
+        if (task.journalPageOnComplete != null)
+            JournalPages.Add(task.journalPageOnComplete); // e.g. P5: page 1 of the book.
+
         SaveIfWanted();
     }
 
@@ -393,10 +415,7 @@ public class TaskManager : MonoBehaviour
         {
             TaskData task = FindTask(progress.taskId);
             if (task == null)
-            {
-                Debug.LogWarning($"TaskManager: the save has task '{progress.taskId}', but no task asset with that id is in Resources/Tasks.");
-                continue;
-            }
+                continue; // No task asset with that id in Resources/Tasks.
             if (_active.ContainsKey(task.id))
                 continue; // Duplicate entry in the save.
 
@@ -430,9 +449,7 @@ public class TaskManager : MonoBehaviour
         _tasksById = new Dictionary<string, TaskData>();
         foreach (TaskData task in Resources.LoadAll<TaskData>(TasksResourcesFolder))
         {
-            if (_tasksById.TryGetValue(task.id, out TaskData other))
-                Debug.LogError($"TaskManager: '{task.name}' and '{other.name}' both use the id '{task.id}'. Ids must be unique.", task);
-            else
+            if (!_tasksById.ContainsKey(task.id)) // Ids must be unique; the first one wins.
                 _tasksById[task.id] = task;
         }
     }

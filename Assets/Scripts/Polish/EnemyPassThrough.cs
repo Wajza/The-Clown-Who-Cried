@@ -6,7 +6,8 @@ using UnityEngine;
 ///
 /// Why: with Player and Enemy colliding, Pip landing on or pushing into a Whoopee Wobbler squeezed it
 /// between her and the floor, and it got pushed through the seams between floor tiles: it ended up
-/// under the floor. Enemies still stand on the ground and walls as before.
+/// under the floor. Enemies still stand on the ground and walls as before. Enemies also pass
+/// through each other, for the same reason (one landing on another pushed it under the floor).
 ///
 /// Runs by itself when the game starts (no setup).
 /// </summary>
@@ -19,5 +20,9 @@ public static class EnemyPassThrough
         int enemy = LayerMask.NameToLayer("Enemy");
         if (player >= 0 && enemy >= 0)
             Physics2D.IgnoreLayerCollision(player, enemy, true);
+        // Enemies don't push each other either: two Wobblers landing on each other used to squeeze
+        // the lower one down through the floor tiles.
+        if (enemy >= 0)
+            Physics2D.IgnoreLayerCollision(enemy, enemy, true);
     }
 }

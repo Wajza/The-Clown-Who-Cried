@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   id: p5_doctor_visit
   title: Doctor's Visit
-  description: Old Tumbles thinks someone should look at that tear.
+  description: Dr. Pennywhistle has found an old book about tears.
   objectives:
   - {fileID: 11400000, guid: 572f6ba610d445d4ab4de2136aa4c4fa, type: 2}
   setFlagWhenComplete: 
   unlockOnStart: 
   unlockOnComplete: 05000000
+  journalPageOnComplete: {fileID: 11400000, guid: 38b15bf6ebeff254f8f58903667be717, type: 2}
   city: 0
   boardOrder: 5
   showOnTaskBoard: 1

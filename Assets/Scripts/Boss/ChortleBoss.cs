@@ -78,6 +78,10 @@ public class ChortleBoss : MonoBehaviour, IDamageable, IStunnable
     private GameObject teleportEffectPrefab;
     [SerializeField, Tooltip("Optional child (e.g. tear particles) switched on when he is defeated.")]
     private GameObject cryingEffect;
+    [SerializeField, Tooltip("Animator state played (looping) once he is defeated.")]
+    private string cryingState = "Chortle_Crying";
+    [SerializeField, Tooltip("Where his eyes are, relative to his feet, with the art facing right. Tears drip from here.")]
+    private Vector2[] eyeOffsets = { new Vector2(-0.2f, 3.2f), new Vector2(0.3f, 3.3f) };
     [SerializeField, Tooltip("Pip's layer (Player).")]
     private LayerMask playerLayer;
     [SerializeField, Tooltip("Ground layer, so pies and bombs stop on floors and walls.")]
@@ -202,6 +206,7 @@ public class ChortleBoss : MonoBehaviour, IDamageable, IStunnable
     // ------------------------------------------------------------------ Private state
 
     private SpriteRenderer _sprite;
+    private Animator _animator;
     private SpriteFlasher _flasher;
     private ContactDamage _contactDamage;
     private Coroutine _stateRoutine;
@@ -213,6 +218,7 @@ public class ChortleBoss : MonoBehaviour, IDamageable, IStunnable
     private void Awake()
     {
         _sprite = GetComponentInChildren<SpriteRenderer>();
+        _animator = GetComponentInChildren<Animator>();
         _flasher = GetComponent<SpriteFlasher>();
         _contactDamage = GetComponent<ContactDamage>();
         Mask = maxMask;
@@ -444,8 +450,26 @@ public class ChortleBoss : MonoBehaviour, IDamageable, IStunnable
             _contactDamage.enabled = false; // A crying jester doesn't hurt anyone.
         if (cryingEffect != null)
             cryingEffect.SetActive(true);
+        PlayCrying();
 
         OnDefeated?.Invoke();
+    }
+
+    /// <summary>Switches the sprite to the crying loop (if the Animator has that state) and starts the tears.</summary>
+    private void PlayCrying()
+    {
+        if (_animator != null && !string.IsNullOrEmpty(cryingState))
+        {
+            int hash = Animator.StringToHash(cryingState);
+            if (_animator.HasState(0, hash))
+                _animator.Play(hash, 0, 0f);
+        }
+
+        // Falling tear drops from both eyes (mirrored when the sprite is flipped).
+        bool mirrored = _sprite != null && _sprite.flipX == spriteFacesRight;
+        int order = _sprite != null ? _sprite.sortingOrder + 1 : 8;
+        foreach (Vector2 eye in eyeOffsets)
+            Fx.Tears(transform, new Vector2(mirrored ? -eye.x : eye.x, eye.y), 5f, order);
     }
 
     // ------------------------------------------------------------------ Attacks

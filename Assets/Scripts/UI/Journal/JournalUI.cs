@@ -8,8 +8,10 @@ using UnityEngine;
 /// Pip's Journal. MenuController opens it (Tab / gamepad Select, or "Journal" in the pause menu).
 ///
 /// PAGES OF THE JOURNAL (PageLeft / PageRight: A/D, arrows, LB/RB)
-///   - One Task Board per city (Tumbleton, Wonderwick): every task of that city
-///       [x] done      [>] in progress (plus its current objective)      [ ] not started yet
+///   - One Task Board per city (Tumbleton, Wonderwick): the tasks Pip has UNLOCKED there. A task is
+///     written into the Journal the moment someone gives it to her (TaskManager.IsUnlocked), so
+///     tasks she hasn't found yet stay secret.
+///       [x] done      [>] in progress (plus its current objective)      [!] failed, can be retried
 ///   - Torn Pages: every page; found ones can be read, the rest show as "(torn out)".
 /// W/S or Up/Down picks an entry in the list; the right side shows its details.
 /// The header always shows Pip's Star Fragments and progress toward the next Smile Star.
@@ -29,9 +31,11 @@ public class JournalUI : MonoBehaviour
     [SerializeField] private TMP_Text fragmentsText;
     [SerializeField] private TMP_Text listText;
     [SerializeField] private TMP_Text detailText;
-    [SerializeField] private Color selectedColor = new Color(1f, 0.85f, 0.3f);
-    [SerializeField] private Color doneColor = new Color(0.55f, 0.85f, 0.55f);
-    [SerializeField] private Color dimColor = new Color(0.55f, 0.55f, 0.6f);
+    [SerializeField] private Color selectedColor = new Color(0.72f, 0.16f, 0.3f);
+    [SerializeField] private Color doneColor = new Color(0.25f, 0.5f, 0.3f);
+    [SerializeField] private Color dimColor = new Color(0.55f, 0.45f, 0.45f);
+    [SerializeField, Tooltip("Colour of normal entries (dark ink on the paper page).")]
+    private Color inkColor = new Color(0.31f, 0.1f, 0.21f);
 
     // ------------------------------------------------------------------ Public API (also used by tests)
 
@@ -77,9 +81,17 @@ public class JournalUI : MonoBehaviour
 
     private void OnEnable()
     {
-        // Open on the board of the city Pip is in (by scene name), else the first one.
+        // Open on the first NEW page if there is one; else on the board of the city Pip is in.
         Tab = GuessCurrentCityTab();
         SelectedIndex = 0;
+        IReadOnlyList<JournalPageData> pages = JournalPages.All;
+        for (int i = 0; i < pages.Count; i++)
+            if (JournalPages.IsUnread(pages[i]))
+            {
+                Tab = CityCount;
+                SelectedIndex = i;
+                break;
+            }
         Refresh();
     }
 
@@ -120,11 +132,12 @@ public class JournalUI : MonoBehaviour
 
     private void DrawTaskBoard(TaskData.City city)
     {
-        pageTitleText.text = $"< {city} Task Board >";
+        pageTitleText.text = $"< {city} Task Board >" + (JournalPages.HasUnread ? Colour("  NEW PAGE!", selectedColor) : "");
         List<TaskData> tasks = TasksOnBoard(city);
         if (tasks.Count == 0)
         {
-            _list.Append(Colour("No tasks here yet.", dimColor));
+            _list.Append(Colour("No tasks yet.", dimColor));
+            _detail.Append(Colour($"Talk to the people of {city}.\nWhen someone asks Pip for help, the task is written here.", dimColor));
             return;
         }
 
@@ -134,13 +147,13 @@ public class JournalUI : MonoBehaviour
             TaskData task = tasks[i];
             bool done = TaskManager.IsCompleted(task);
             bool active = manager != null && manager.IsActive(task);
-            string box = done ? "[x]" : active ? "[>]" : "[ ]";
-            AddListLine(i, $"{box} {task.title}", done ? doneColor : active ? Color.white : dimColor);
+            string box = done ? "[x]" : active ? "[>]" : "[!]";
+            AddListLine(i, $"{box} {task.title}", done ? doneColor : active ? inkColor : dimColor);
 
             if (i != SelectedIndex)
                 continue;
 
-            _detail.Append(task.title).Append("\n\n");
+            _detail.Append("<b>").Append(task.title).Append("</b>\n\n");
             if (!string.IsNullOrEmpty(task.description))
                 _detail.Append(task.description).Append("\n\n");
 
@@ -149,7 +162,7 @@ public class JournalUI : MonoBehaviour
             else if (active)
                 _detail.Append("Now: ").Append(manager.GetObjectiveText(task));
             else
-                _detail.Append(Colour("Not started.", dimColor));
+                _detail.Append(Colour("Not finished yet. Talk to them again to have another go.", dimColor));
         }
     }
 
@@ -167,11 +180,18 @@ public class JournalUI : MonoBehaviour
         {
             JournalPageData page = pages[i];
             bool found = JournalPages.IsFound(page);
+            bool isNew = found && JournalPages.IsUnread(page);
             AddListLine(i, found ? $"Page {page.order}: {page.title}" : $"Page {page.order}: (torn out)",
-                found ? Color.white : dimColor);
+                found ? inkColor : dimColor);
+            if (isNew)
+                _list.Append(Colour("  NEW!", selectedColor));
 
             if (i == SelectedIndex)
+            {
                 _detail.Append(found ? page.text : Colour("This page is missing. Maybe it's somewhere out there...", dimColor));
+                if (isNew)
+                    JournalPages.MarkRead(page); // Read now; the NEW! tag goes next time the list is drawn.
+            }
         }
     }
 
@@ -196,7 +216,8 @@ public class JournalUI : MonoBehaviour
             return result;
 
         foreach (TaskData task in TaskManager.Instance.AllTasks)
-            if (task.showOnTaskBoard && task.city == city && (!task.testOnly || JournalPages.IncludeTestContent))
+            if (task.showOnTaskBoard && task.city == city && (!task.testOnly || JournalPages.IncludeTestContent) &&
+                TaskManager.IsUnlocked(task)) // Only tasks Pip has been given.
                 result.Add(task);
 
         result.Sort((a, b) => a.boardOrder != b.boardOrder

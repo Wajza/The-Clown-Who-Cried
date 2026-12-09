@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
-    text: It's okay. Tears just mean you feel something.
+    text: 'It''s okay. You don''t have to laugh right now.'
+  - speaker: {fileID: 11400000, guid: ef6680d00a2e4b748870140d115b35d4, type: 2}
+    text: 'Here. We tore this from the book long ago. It belongs with you.'
   - speaker: {fileID: 0}
-    text: (A torn page flutters down from the top of the tower. Pip feels a little
-      stronger.)
+    text: '(Chortle hands Pip a torn page: page 2. Pip feels a little stronger... and a little less alone.)'
   choices: []
   setFlagWhenFinished: 

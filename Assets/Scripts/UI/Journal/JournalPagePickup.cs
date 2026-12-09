@@ -8,7 +8,7 @@ using UnityEngine;
 /// the object switches itself off at the start, so each page can only be picked up once.
 ///
 /// Setup: a GameObject with a trigger Collider2D (about 1 x 1 tile), this script with the Page
-/// asset assigned, and a sprite child (Placeholder_UI_Page for now).
+/// asset assigned, and a sprite child showing the page.
 /// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class JournalPagePickup : MonoBehaviour

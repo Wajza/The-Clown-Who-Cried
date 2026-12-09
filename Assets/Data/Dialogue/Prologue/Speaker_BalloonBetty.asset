@@ -15,3 +15,6 @@ MonoBehaviour:
   displayName: Balloon Betty
   portrait: {fileID: 0}
   nameColor: {r: 1, g: 0.6, b: 0.6, a: 1}
+  voiceSound: voice_ni
+  voicePitch: 1.15
+  voiceVolume: 0.6

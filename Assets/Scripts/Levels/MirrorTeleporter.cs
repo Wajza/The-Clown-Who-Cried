@@ -37,6 +37,7 @@ public class MirrorTeleporter : Interactable
         IsTravelling = true;
         PlayerInputLock.Lock(this);
         AudioManager.Play(SoundIds.Mirror);
+        Fx.Shimmer((Vector2)transform.position + Vector2.up);
 
         ScreenFader fader = ScreenFader.Instance;
         if (fader != null)
@@ -45,6 +46,7 @@ public class MirrorTeleporter : Interactable
         PlayerController pip = PlayerController.Current;
         if (pip != null)
             pip.Teleport(exit.transform.position, 0f); // My teammate's method.
+        Fx.Shimmer((Vector2)exit.transform.position + Vector2.up);
 
         if (fader != null)
             yield return fader.FadeIn(fadeSeconds);

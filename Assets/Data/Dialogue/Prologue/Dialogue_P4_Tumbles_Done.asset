@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 3a7b47a646b2fc44cb980f29f9e73ead, type: 2}
-    text: Ha! Reflexes like a rubber chicken. The station is all yours.
+    text: 'Ha! Reflexes like a rubber chicken. Keep that mallet, it squeaks for you now.'
   - speaker: {fileID: 11400000, guid: 3a7b47a646b2fc44cb980f29f9e73ead, type: 2}
-    text: But that tear of yours... see Dr. Mellow before you ride the train. Her
-      office is by the station.
+    text: 'The doctor should be back with that book by now. The office is by the station.'
   choices: []
   setFlagWhenFinished: 

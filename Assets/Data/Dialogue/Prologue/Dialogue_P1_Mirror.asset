@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
-    text: Morning, Pip! Big smile for the mirror...
+    text: 'Morning, Pip! Big smile for the mirror...'
   - speaker: {fileID: 0}
-    text: (Something is running down Pip's cheek.)
+    text: '(Something is running down Pip''s cheek. She wipes it away... and it''s still there.)'
   - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
-    text: Is that... a tear? Clowns in Tumbleton don't cry. Do they?
+    text: 'Is that... a tear? Clowns in Tumbleton don''t cry. Do they?'
+  - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
+    text: 'And why does everything look so... grey this morning?'
   choices: []
   setFlagWhenFinished: p1_looked_in_mirror
+  storyPicture: {fileID: 21300000, guid: 826fddcfd600453d9f1cd78f8205cd4c, type: 3}

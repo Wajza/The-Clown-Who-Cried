@@ -9,14 +9,14 @@ using UnityEngine.UI;
 /// While the coin DAMAGE BOOST is on (DamageBoostChanged), the ready coins glow in Boost Color. Hidden if Pip
 /// has no PlayerCoinThrower.
 ///
-/// Art: swap the sprite on the "Coin Template" Image (Placeholder_UI_Coin for now).
+/// Art: swap the sprite on the "Coin Template" Image (the same sprite as the thrown Star Coin).
 /// </summary>
 public class HudCoins : PlayerHudElement
 {
     [SerializeField, Tooltip("A disabled Image used as the pattern for every coin icon.")]
     private Image coinTemplate;
     [SerializeField] private Color readyColor = new Color(1f, 0.8f, 0.3f);
-    [SerializeField] private Color usedColor = new Color(0.3f, 0.27f, 0.3f);
+    [SerializeField] private Color usedColor = new Color(1f, 1f, 1f, 0.35f);
     [SerializeField, Tooltip("Ready coins while the damage boost is active.")]
     private Color boostColor = new Color(1f, 0.45f, 0.75f);
 
@@ -26,6 +26,21 @@ public class HudCoins : PlayerHudElement
 
     private readonly List<Image> _icons = new List<Image>();
     private PlayerCoinThrower _thrower;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        PlayerAbilities.Changed += OnAbilitiesChanged;
+    }
+
+    protected override void OnDisable()
+    {
+        PlayerAbilities.Changed -= OnAbilitiesChanged;
+        base.OnDisable();
+    }
+
+    // Learned to throw (or a level that locks/unlocks abilities): link again to show/hide.
+    private void OnAbilitiesChanged() => Relink();
 
     protected override bool Bind(PlayerController pip)
     {
@@ -37,7 +52,7 @@ public class HudCoins : PlayerHudElement
         _thrower.DamageBoostChanged += OnBoostChanged;
         ShowingBoost = _thrower.DamageBoostActive;
         OnCoinCountChanged(_thrower.AvailableCoins, _thrower.MaxCoins);
-        return true;
+        return PlayerAbilities.IsUnlocked(Ability.Coins); // Hidden until Pip can throw coins.
     }
 
     protected override void Unbind()

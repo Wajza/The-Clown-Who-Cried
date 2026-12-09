@@ -26,6 +26,9 @@ public class TrainMap : MonoBehaviour
         public ExitRequirement requirement = new ExitRequirement();
         public Button button;
         public TMP_Text label;
+        [Tooltip("Optional storybook scene shown the FIRST time Pip takes this train (it must set a flag " +
+                 "when finished, which is how the game knows it was seen).")]
+        public DialogueData firstTripStory;
     }
 
     [SerializeField] private List<Station> stations = new List<Station>();
@@ -54,8 +57,25 @@ public class TrainMap : MonoBehaviour
     /// <summary>The station buttons call this with their number (0 = first).</summary>
     public void Travel(int index)
     {
-        if (!IsOpen(index))
+        if (!IsOpen(index) || _leaving)
             return;
-        stations[index].destination.Go();
+
+        Station station = stations[index];
+        DialogueData story = station.firstTripStory;
+        bool seen = story == null || string.IsNullOrEmpty(story.setFlagWhenFinished) ||
+                    (GameManager.Instance != null && GameManager.Instance.Save.HasFlag(story.setFlagWhenFinished));
+        DialogueRunner runner = DialogueRunner.Instance;
+        if (!seen && runner != null && runner.StartDialogue(story, () => station.destination.Go()))
+        {
+            _leaving = true; // The story plays first; the train leaves when it ends.
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(null);
+            return;
+        }
+
+        _leaving = true;
+        station.destination.Go();
     }
+
+    private bool _leaving;
 }

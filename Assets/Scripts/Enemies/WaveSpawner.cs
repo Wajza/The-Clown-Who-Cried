@@ -36,6 +36,12 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private List<Wave> waves = new List<Wave>();
     [SerializeField, Tooltip("Start when Pip enters this object's trigger collider.")]
     private bool startOnPlayerEnter = true;
+    [SerializeField, Tooltip("Pick a random spawn point for each enemy (instead of going through them in order).")]
+    private bool randomSpawnPoint;
+
+    [SerializeField, Min(0f), Tooltip("Random mode: never spawn closer than this to Pip (if any point is far enough).")]
+    private float minDistanceFromPip = 5f;
+
     [SerializeField, Tooltip("Optional effect shown where each enemy appears (e.g. a puff of smoke).")]
     private GameObject spawnEffectPrefab;
     [SerializeField, Tooltip("Optional. Set it (unique, e.g. 'w3_riders') to remember cleared waves in the save.")]
@@ -81,10 +87,7 @@ public class WaveSpawner : MonoBehaviour
             return;
 
         if (spawnPoints == null || spawnPoints.Length == 0)
-        {
-            Debug.LogError("WaveSpawner: add at least one spawn point.", this);
             return;
-        }
 
         StartCoroutine(RunWaves());
     }
@@ -142,15 +145,38 @@ public class WaveSpawner : MonoBehaviour
 
     private void Spawn(EnemyBase prefab)
     {
-        Transform point = spawnPoints[_nextSpawnPoint % spawnPoints.Length];
+        Transform point = randomSpawnPoint ? PickRandomPoint() : spawnPoints[_nextSpawnPoint % spawnPoints.Length];
         _nextSpawnPoint++;
 
         if (spawnEffectPrefab != null)
             Instantiate(spawnEffectPrefab, point.position, Quaternion.identity);
+        else
+            Fx.Dust((Vector2)point.position + Vector2.up * 0.4f, 12, 1.4f); // A puff where it appears.
 
         EnemyBase enemy = Instantiate(prefab, point.position, Quaternion.identity);
         enemy.Popped += OnEnemyPopped;
         _alive.Add(enemy);
+    }
+
+    private readonly List<Transform> _candidates = new List<Transform>();
+    private Transform _lastPoint;
+
+    // A random point away from Pip, and not the same one twice in a row (if there's a choice).
+    private Transform PickRandomPoint()
+    {
+        PlayerController pip = PlayerController.Current;
+        _candidates.Clear();
+        foreach (Transform p in spawnPoints)
+            if (p != null && p != _lastPoint &&
+                (pip == null || Mathf.Abs(p.position.x - pip.transform.position.x) >= minDistanceFromPip))
+                _candidates.Add(p);
+        if (_candidates.Count == 0)
+            foreach (Transform p in spawnPoints)
+                if (p != null)
+                    _candidates.Add(p);
+
+        _lastPoint = _candidates[UnityEngine.Random.Range(0, _candidates.Count)];
+        return _lastPoint;
     }
 
     private void OnEnemyPopped(EnemyBase enemy)

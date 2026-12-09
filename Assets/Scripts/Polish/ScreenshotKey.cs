@@ -32,7 +32,6 @@ public class ScreenshotKey : MonoBehaviour
         string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         string file = Path.Combine(folder, $"{scene}_{DateTime.Now:yyyyMMdd_HHmmss}.png");
         ScreenCapture.CaptureScreenshot(file);
-        Debug.Log($"Screenshot saved: {file}");
     }
 }
 #endif

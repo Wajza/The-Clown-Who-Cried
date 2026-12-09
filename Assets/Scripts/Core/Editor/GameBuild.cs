@@ -32,6 +32,7 @@ public static class GameBuild
     public static readonly string[] GameScenes =
     {
         "Assets/Scenes/Title.unity",
+        "Assets/Scenes/Levels/StoryIntro.unity",
         "Assets/Scenes/Levels/Tumbleton_PipHouse.unity",
         "Assets/Scenes/Levels/Tumbleton.unity",
         "Assets/Scenes/Levels/TrainMap.unity",
@@ -107,10 +108,7 @@ public static class GameBuild
 
         BuildSummary summary = report.summary;
         bool ok = summary.result == BuildResult.Succeeded;
-        if (ok)
-            Debug.Log($"GameBuild: {target} build OK: {path} ({summary.totalSize / (1024f * 1024f):0.0} MB, " +
-                      $"{scenes.Count} scenes, {summary.totalTime.TotalSeconds:0} s).");
-        else
+        if (!ok)
             Debug.LogError($"GameBuild: {target} build {summary.result} with {summary.totalErrors} error(s). See the Console.");
         return ok;
     }
@@ -126,7 +124,7 @@ public static class GameBuild
             if (!AssetDatabase.IsValidFolder(from))
                 continue;
             if (!back)
-                Part1Setup.EnsureFolder(ExcludedFolder);
+                EnsureFolder(ExcludedFolder);
             string error = AssetDatabase.MoveAsset(from, to); // Keeps every asset's ID (GUID).
             if (!string.IsNullOrEmpty(error))
                 Debug.LogError($"GameBuild: could not move {from} -> {to}: {error}");
@@ -135,5 +133,15 @@ public static class GameBuild
         if (back && AssetDatabase.IsValidFolder(ExcludedFolder) && AssetDatabase.FindAssets("", new[] { ExcludedFolder }).Length == 0)
             AssetDatabase.DeleteAsset(ExcludedFolder);
         AssetDatabase.SaveAssets();
+    }
+
+    /// <summary>Creates an Assets/... folder (and its parents) if it doesn't exist yet.</summary>
+    private static void EnsureFolder(string folder)
+    {
+        if (AssetDatabase.IsValidFolder(folder))
+            return;
+        string parent = System.IO.Path.GetDirectoryName(folder).Replace('\\', '/');
+        EnsureFolder(parent);
+        AssetDatabase.CreateFolder(parent, System.IO.Path.GetFileName(folder));
     }
 }

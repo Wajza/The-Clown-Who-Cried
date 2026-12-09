@@ -48,6 +48,12 @@ public class TaskData : ScriptableObject
     [Tooltip("Abilities Pip gets when the task is FINISHED (e.g. Juggle Shot for W3).")]
     public List<Ability> unlockOnComplete = new List<Ability>();
 
+    [Tooltip("Give Pip a Balloon Shield when this task is done (e.g. P3: popping Balloon Betty's wall).")]
+    public bool giveShieldOnComplete;
+
+    [Tooltip("Journal page Pip gets when this task is done (e.g. P5: the doctor reads page 1).")]
+    public JournalPageData journalPageOnComplete;
+
     [Header("Journal")]
     [Tooltip("Which city's Task Board lists this task.")]
     public City city = City.Tumbleton;
@@ -66,6 +72,10 @@ public class TaskData : ScriptableObject
 
     /// <summary>Flag set once the task is finished.</summary>
     public string DoneFlag => $"task_{id}_done";
+
+    /// <summary>Flag set the first time the task is handed out. It stays (even if the task fails),
+    /// so the Journal keeps the task once Pip has unlocked it.</summary>
+    public string KnownFlag => $"task_{id}_known";
 
     private void OnValidate()
     {

@@ -14,8 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 0}
-    text: (Chortle's mask cracks. Behind it... a single tear.)
+    text: '(Chortle''s laugh stutters... then stops. The mask cracks. Behind it... a single tear.)'
+  - speaker: {fileID: 0}
+    text: '(For the first time ever, the Laugh Tower is silent.)'
   - speaker: {fileID: 11400000, guid: ef6680d00a2e4b748870140d115b35d4, type: 2}
-    text: I... I haven't cried in a hundred years.
+    text: 'I... I haven''t cried in a hundred years.'
+  - speaker: {fileID: 11400000, guid: ef6680d00a2e4b748870140d115b35d4, type: 2}
+    text: 'We jesters swore the Vow of Joy. Laugh, always laugh, so the tear could never catch us...'
+  - speaker: {fileID: 11400000, guid: ef6680d00a2e4b748870140d115b35d4, type: 2}
+    text: 'But it was there all along. Right behind the grin.'
   choices: []
   setFlagWhenFinished: 

@@ -12,7 +12,6 @@ public class TestDummy : MonoBehaviour, IDamageable, IStunnable
     public void Stun(float duration)
     {
         _stunnedUntil = Time.time + duration;
-        Debug.Log($"{name} stunned for {duration} s.", this);
     }
 
     [SerializeField, Min(1), Tooltip("Health before the dummy is destroyed.")]
@@ -36,7 +35,6 @@ public class TestDummy : MonoBehaviour, IDamageable, IStunnable
     {
         _health -= info.Amount;
         _flashUntil = Time.time + flashTime;
-        Debug.Log($"{name} took {info.Amount} damage ({_health}/{maxHealth} left).", this);
 
         // Knockback is a velocity change, so it feels the same whatever the dummy's mass.
         if (_rb != null)

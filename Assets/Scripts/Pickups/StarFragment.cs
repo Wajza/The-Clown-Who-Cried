@@ -39,11 +39,6 @@ public class StarFragment : Pickup
 
     private void OnEnable()
     {
-        foreach (StarFragment other in s_active)
-        {
-            if (other.fragmentId == fragmentId)
-                Debug.LogError($"Star Fragments '{name}' and '{other.name}' share the ID {fragmentId}. Use 'Generate New ID' on one.", this);
-        }
         s_active.Add(this);
     }
 

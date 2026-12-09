@@ -66,14 +66,21 @@ public class LevelSystemTest : SystemTestBase
         yield return CheckCameraZone();
         CheckExitRequirement();
 
-        // 3. Station door -> train map (no Pip there) -> Wonderwick.
-        yield return UseDoor("StationDoor");
+        // 3. Walking off the right edge -> train map (no Pip there) -> Wonderwick.
+        //    (The station gate needs the whole prologue, so the test uses the exit directly.)
+        LevelExit stationExit = GameObject.Find("StationExit (walk right)")?.GetComponent<LevelExit>();
+        Check("Tumbleton is left for the station by walking right", stationExit != null);
+        stationExit?.Destination.Go();
         yield return WaitForScene("TrainMap");
         Check("Train map has no Pip", Pip == null);
         Check("HUD hidden on the train map", !FindAnyObjectByType<HudController>().Visible);
         TrainMap map = FindAnyObjectByType<TrainMap>();
         Check("Train map lists 2 open stations", map != null && map.Stations.Count == 2 && map.IsOpen(0) && map.IsOpen(1));
         map.Stations[1].button.onClick.Invoke(); // "Wonderwick" (the button's Inspector On Click).
+        yield return null;
+        Check("First train trip shows the storybook page",
+            map.Stations[1].firstTripStory == null || Runner.UI.StoryPicture != null);
+        yield return FinishDialogue(); // The train leaves when the story ends.
         yield return WaitForScene("Wonderwick_Hub");
         CheckArrival("Wonderwick", "FromTrain");
         Check("Wonderwick belongs to the Wonderwick city", LevelInfo.Current.City == TaskData.City.Wonderwick);
@@ -87,7 +94,22 @@ public class LevelSystemTest : SystemTestBase
         yield return WaitForScene("Wonderwick_Hub");
         CheckNear("Edge exit leads back to the hub at 'FromW1'", PipPosition(), SpawnPoint.Find("FromW1").Position);
 
-        // 5. The Laugh Tower door leads to Chortle's arena.
+        // 5. The hub doors open one after another: W1 is open, each next door needs the task before it.
+        string[] doors = { "Door_W1", "Door_W2", "Door_W3", "Door_W4", "LaughTowerDoor" };
+        string[] tasks = { "w1_punchline_delivery", "w2_mirror_maze", "w3_runaway_coaster", "w4_audition" };
+        Check("Door_W1 is open from the start", HubDoor("Door_W1").Requirement.IsMet);
+        for (int i = 0; i < tasks.Length; i++)
+        {
+            Check($"{doors[i + 1]} is locked before {tasks[i]}", !HubDoor(doors[i + 1]).Requirement.IsMet);
+            TaskData task = TaskManager.Instance.FindTask(tasks[i]);
+            TaskManager.Instance.StartTask(task);
+            TaskManager.Instance.CompleteTask(task);
+            Check($"{doors[i + 1]} opens after {tasks[i]}", HubDoor(doors[i + 1]).Requirement.IsMet);
+            Check($"{doors[i]} stays open after its task", HubDoor(doors[i]).Requirement.IsMet);
+        }
+        yield return null;
+
+        // 6. The Laugh Tower door leads to Chortle's arena.
         yield return UseDoor("LaughTowerDoor");
         yield return WaitForScene("ChortleArena");
         yield return SkipCutsceneIfPlaying(); // The boss intro (Part 8) is tested in CutsceneTest.
@@ -115,11 +137,13 @@ public class LevelSystemTest : SystemTestBase
         Destroy(probe);
         Check("'Pogo' tag exists", pogo);
 
-#if CINEMACHINE_3
-        Check("CINEMACHINE_3 symbol is set (ScreenShake uses Cinemachine)", true);
-#else
-        Check("CINEMACHINE_3 symbol is set (ScreenShake uses Cinemachine)", false);
-#endif
+        // ScreenShake's own assembly (FeelCore) gets CINEMACHINE_3 from its asmdef; with it, the
+        // script requires a CinemachineImpulseSource. (This test's assembly may not have the symbol
+        // on every platform, e.g. Web, so check ScreenShake itself.)
+        bool usesCinemachine = System.Array.Exists(
+            (RequireComponent[])typeof(ScreenShake).GetCustomAttributes(typeof(RequireComponent), true),
+            r => r.m_Type0 != null && r.m_Type0.Name == "CinemachineImpulseSource");
+        Check("ScreenShake is built with Cinemachine (CINEMACHINE_3 set in its assembly)", usesCinemachine);
         Check("GameSettings has a Player Prefab", GameSettings.Instance != null && GameSettings.Instance.playerPrefab != null);
     }
 
@@ -260,6 +284,12 @@ public class LevelSystemTest : SystemTestBase
     }
 
     /// <summary>Walk to the door and press Interact.</summary>
+    private static Door HubDoor(string doorName)
+    {
+        GameObject go = GameObject.Find(doorName);
+        return go != null ? go.GetComponent<Door>() : null;
+    }
+
     private IEnumerator UseDoor(string doorName)
     {
         GameObject go = GameObject.Find(doorName);

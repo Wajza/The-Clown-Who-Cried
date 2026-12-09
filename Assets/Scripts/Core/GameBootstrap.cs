@@ -25,10 +25,7 @@ public static class GameBootstrap
 
         GameObject prefab = Resources.Load<GameObject>(PrefabName);
         if (prefab == null)
-        {
-            Debug.LogError($"GameBootstrap: no prefab at Assets/Resources/{PrefabName}.prefab. Core systems will not run.");
             return;
-        }
 
         GameObject systems = Object.Instantiate(prefab);
         systems.name = PrefabName; // Remove the "(Clone)" suffix, so the Hierarchy reads nicely.

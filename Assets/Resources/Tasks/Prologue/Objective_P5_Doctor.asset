@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1faf0a16c9aacef489b926fde0a948c9, type: 3}
   m_Name: Objective_P5_Doctor
   m_EditorClassIdentifier: Assembly-CSharp::SignalObjective
-  description: See Dr. Mellow (next to the station)
+  description: See Dr. Pennywhistle (next to the station)
   signalKey: p5_doctor
   requiredCount: 1
   timeLimit: 0

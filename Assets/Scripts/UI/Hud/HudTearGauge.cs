@@ -12,6 +12,21 @@ public class HudTearGauge : PlayerHudElement
 
     private TearGauge _gauge;
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        PlayerAbilities.Changed += OnAbilitiesChanged;
+    }
+
+    protected override void OnDisable()
+    {
+        PlayerAbilities.Changed -= OnAbilitiesChanged;
+        base.OnDisable();
+    }
+
+    // Learned Tear Burst (or a level that locks/unlocks abilities): link again to show/hide.
+    private void OnAbilitiesChanged() => Relink();
+
     protected override bool Bind(PlayerController pip)
     {
         _gauge = pip.GetComponent<TearGauge>();
@@ -20,7 +35,7 @@ public class HudTearGauge : PlayerHudElement
 
         _gauge.GaugeChanged += OnGaugeChanged;
         OnGaugeChanged(_gauge.Value, _gauge.MaxValue);
-        return true;
+        return PlayerAbilities.IsUnlocked(Ability.TearBurst); // Hidden until Pip learns Tear Burst.
     }
 
     protected override void Unbind()

@@ -200,7 +200,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 16f2d1448721d3149b7ecdf07b872765, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5f016862b6514aab9bf584ce98b88d11, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -240,7 +240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e08881a730c916146a1df4a08e034826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISystemTest
-  runOnStart: 0
+  runOnStart: 1
   timeout: 120
   page1: {fileID: 11400000, guid: b5b951940df095a41b0c0f79fa0fc93b, type: 2}
   errand: {fileID: 11400000, guid: 862bb032f60eda14f85c16f671f77d24, type: 2}

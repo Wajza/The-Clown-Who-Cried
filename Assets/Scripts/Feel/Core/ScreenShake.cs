@@ -32,8 +32,6 @@ public class ScreenShake : MonoBehaviour
     {
 #if CINEMACHINE_3
         _source = GetComponent<CinemachineImpulseSource>();
-#else
-        Debug.LogWarning("ScreenShake: install Cinemachine 3 to enable screen shake.", this);
 #endif
     }
 

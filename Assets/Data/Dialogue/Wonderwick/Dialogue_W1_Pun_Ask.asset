@@ -14,11 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 830bbacb0fe1c784ea13a74c1bc9c1b5, type: 2}
-    text: Ahh! Five boxes of punchlines to deliver and my legs are all jelly!
+    text: 'HA! Ha-ha! A painted tear! That''s the best new gag in Wonderwick!'
+  - speaker: {fileID: 0}
+    text: '(Everyone nearby joins in the laughing.)'
+  - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
+    text: 'It''s... not a joke.'
   - speaker: {fileID: 11400000, guid: 830bbacb0fe1c784ea13a74c1bc9c1b5, type: 2}
-    text: Carry each box to a stall before time runs out. No juggling while you carry!
+    text: 'And she keeps a straight face! Brilliant! I''m Nib, the ticket clown. Do four jobs around the fair, and the Laugh Tower will open its doors to you.'
   - speaker: {fileID: 11400000, guid: 830bbacb0fe1c784ea13a74c1bc9c1b5, type: 2}
-    text: The jack-in-the-boxes pop up now and then. Hop on their lids to reach the
-      high stalls.
+    text: 'First job: five boxes of punchlines to deliver, and my legs are all jelly!'
+  - speaker: {fileID: 11400000, guid: 830bbacb0fe1c784ea13a74c1bc9c1b5, type: 2}
+    text: 'Carry each box to a stall before time runs out. No juggling while you carry!'
+  - speaker: {fileID: 11400000, guid: 830bbacb0fe1c784ea13a74c1bc9c1b5, type: 2}
+    text: 'The jack-in-the-boxes pop up now and then. Hop on their lids to reach the high stalls.'
   choices: []
   setFlagWhenFinished: 

@@ -60,6 +60,7 @@ public class WonderwickTest : SystemTestBase
         PlayerAbilities.Unlock(Ability.Dash);
         PlayerAbilities.Unlock(Ability.Coins);
         yield return WaitForScene("Tumbleton_PipHouse");
+        yield return SkipCutsceneIfPlaying(); // The New Game opening (Part 8) is tested in CutsceneTest.
 
         yield return Go("Wonderwick_W1_Delivery");
         yield return Delivery();
@@ -96,7 +97,7 @@ public class WonderwickTest : SystemTestBase
         // Pick up a box: no attacks or dash, walking still fine.
         yield return PickUp("Box_1");
         Check("Carrying Box_1", CarryableBox.Carried != null && CarryableBox.Carried.name == "Box_1");
-        Check("While carrying: no coins, dash or swing", !ActionEnabled("Throw") && !ActionEnabled("Dash") && !ActionEnabled("Swing"));
+        Check("While carrying: no coins or swing, dash still works", !ActionEnabled("Throw") && ActionEnabled("Dash") && !ActionEnabled("Swing"));
         Check("While carrying: can still move and jump", ActionEnabled("Move") && ActionEnabled("Jump"));
         Check("Can't pick up a second box", !GameObject.Find("Box_2").GetComponent<CarryableBox>().CanInteract);
 
@@ -147,9 +148,12 @@ public class WonderwickTest : SystemTestBase
         yield return null;
         Check("...and Blue Sight was given", ActionEnabled("BlueSight") && GameManager.Instance.Save.HasFlag("ability_bluesight"));
 
-        // A fake mirror only talks.
+        // A cracked fake mirror hurts Pip (and doesn't teleport her).
+        PlayerHealth health = Pip.GetComponent<PlayerHealth>();
+        int starsBefore = health.CurrentStars;
         yield return Use("FakeMirror_1"); // Walks Pip to the mirror and uses it.
-        Check("Fake mirror doesn't move Pip", Mathf.Abs(Pip.transform.position.x - X("FakeMirror_1")) < 0.5f);
+        Check("Cracked mirror hurts Pip", health.CurrentStars == starsBefore - 1);
+        Check("Cracked mirror doesn't teleport Pip", Mathf.Abs(Pip.transform.position.x - X("FakeMirror_1")) < 3f);
 
         // Blue Sight reveals the tricks. (Pip's own PlayerBlueSight would switch it straight back
         // off because no button is held, so it's paused for this check.)
@@ -204,14 +208,20 @@ public class WonderwickTest : SystemTestBase
         yield return new WaitForSeconds(0.5f);
         Check("The Ferris wheel turns", (gondola.position - start).magnitude > 0.2f);
 
-        Pip.Teleport(gondola.position + new Vector2(0f, 0.3f), 0f);
+        // The gondola's floor isn't at its pivot (the art hangs below it): measure from the floor's top.
+        Collider2D floor = gondola.GetComponent<Collider2D>();
+        Vector2 FloorTop() => new Vector2(floor.bounds.center.x, floor.bounds.max.y);
+        Pip.Teleport(FloorTop() + new Vector2(0f, 0.3f), 0f);
         yield return new WaitForSeconds(0.8f);
-        Vector2 offset = (Vector2)Pip.transform.position - gondola.position;
-        Check($"Pip rides the gondola (offset {offset})", Mathf.Abs(offset.x) < 1.4f && offset.y > 0f && offset.y < 0.6f);
+        Vector2 offset = (Vector2)Pip.transform.position - FloorTop();
+        Check($"Pip rides the gondola (feet {offset} from its floor)", Mathf.Abs(offset.x) < 1.4f && offset.y > -0.15f && offset.y < 0.3f);
 
         // Switch 1 by pressing F; 2-4 by hitting them (what the mallet and coins do).
         yield return MovePipTo(X("Switch_1"), FloorY);
-        Check("Switch_1 flips with F", InteractionInput.Instance.TryInteract() && GameObject.Find("Switch_1").GetComponent<TaskSwitch>().IsOn);
+        bool flipped = InteractionInput.Instance.TryInteract() && GameObject.Find("Switch_1").GetComponent<TaskSwitch>().IsOn;
+        Interactable aimed = InteractionInput.Instance.Target;
+        Check("Switch_1 flips with F" + (flipped ? "" :
+            $" (Pip at {Pip.transform.position}, switch at {GameObject.Find("Switch_1").transform.position}, aiming at '{(aimed != null ? aimed.name : "nothing")}', in range: {Interactable.InRange.Count}, Pip free: {InteractionInput.PlayerCanInteract}, locked: {PlayerInputLock.IsLocked}, dialogue: {Runner.IsRunning}, dead: {Pip.GetComponent<PlayerHealth>().IsDead})"), flipped);
         Check("Tracker: (1/4)", Tasks.GetObjectiveText(w3) == "Flip the coaster switches (1/4)");
         for (int i = 2; i <= 4; i++)
         {
@@ -316,7 +326,9 @@ public class WonderwickTest : SystemTestBase
         GameObject target = GameObject.Find(objectName);
         yield return MovePipTo(target.transform.position.x, FloorY);
         bool started = InteractionInput.Instance.Target == target.GetComponent<Interactable>() && InteractionInput.Instance.TryInteract();
-        Check($"Can use '{objectName}'", started);
+        Interactable aimed = InteractionInput.Instance.Target;
+        Check($"Can use '{objectName}'" + (started ? "" :
+            $" (Pip at {PlayerController.Current.transform.position}, target at {target.transform.position}, aiming at '{(aimed != null ? aimed.name : "nothing")}', can use: {target.GetComponent<Interactable>()?.CanInteract}, in range: {Interactable.InRange.Count}, Pip free: {InteractionInput.PlayerCanInteract}, locked: {PlayerInputLock.IsLocked}, state: {GameManager.Instance.State})"), started);
         if (started && Runner.IsRunning)
             yield return FinishConversation();
         yield return null;

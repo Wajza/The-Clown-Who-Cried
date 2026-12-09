@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: bd7a17e8574df2347a003396da4a7477, type: 2}
-    text: Not a single bump! Bravest clown in Tumbleton.
+    text: 'Not a single bump! Bravest clown in Tumbleton. The clinic is just up the road.'
   choices: []
   setFlagWhenFinished: 

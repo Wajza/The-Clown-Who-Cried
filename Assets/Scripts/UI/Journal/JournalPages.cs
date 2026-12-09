@@ -7,7 +7,8 @@ using UnityEngine;
 ///
 ///   JournalPages.All          every page in Assets/Resources/JournalPages, sorted by Order
 ///   JournalPages.IsFound(p)   has Pip found it?
-///   JournalPages.Add(p)       mark as found, raise GameEvents.JournalPageFound, save the game
+///   JournalPages.Add(p)       mark as found (and unread), raise GameEvents.JournalPageFound, save the game
+///   JournalPages.HasUnread    found pages not read in the Journal yet (JournalNotifier, JournalUI)
 ///
 /// Used by JournalPagePickup, JournalUI and (Part 8) the reward for beating Chortle.
 /// </summary>
@@ -68,9 +69,40 @@ public static class JournalPages
             return false;
 
         gm.Save.journalPageIds.Add(page.id);
+        if (!gm.Save.unreadJournalPageIds.Contains(page.id))
+            gm.Save.unreadJournalPageIds.Add(page.id);
         GameEvents.RaiseJournalPageFound(page);
         gm.SaveGame();
         return true;
+    }
+
+    // ------------------------------------------------------------------ New (unread) pages
+
+    private static List<string> Unread =>
+        GameManager.Instance != null && GameManager.Instance.Save != null ? GameManager.Instance.Save.unreadJournalPageIds : null;
+
+    /// <summary>True if Pip has found a page she hasn't read in the Journal yet.</summary>
+    public static bool HasUnread
+    {
+        get
+        {
+            List<string> unread = Unread;
+            if (unread == null)
+                return false;
+            foreach (JournalPageData page in All)
+                if (unread.Contains(page.id))
+                    return true;
+            return false;
+        }
+    }
+
+    public static bool IsUnread(JournalPageData page) => page != null && Unread != null && Unread.Contains(page.id);
+
+    /// <summary>The page has been read in the Journal: it's no longer NEW. (Saved with the next save.)</summary>
+    public static void MarkRead(JournalPageData page)
+    {
+        if (page != null)
+            Unread?.Remove(page.id);
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

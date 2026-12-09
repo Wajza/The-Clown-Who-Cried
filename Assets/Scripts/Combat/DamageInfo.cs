@@ -3,8 +3,10 @@ using UnityEngine;
 /// <summary>What kind of attack dealt the damage. Lets targets react differently (e.g. the boss mask).</summary>
 public enum DamageType
 {
-    Normal,     // Mallet, coins, enemy attacks, ...
+    Normal,     // Enemy attacks, hazards, ...
     TearBurst,  // Pip's Tear Burst special.
+    Mallet,     // Pip's mallet swing.
+    Coin,       // Pip's Star Coins.
 }
 
 /// <summary>

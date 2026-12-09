@@ -101,10 +101,6 @@ public class PipAnimator : MonoBehaviour
                 if (clip.name == MalletClipName)
                     _malletClipLength = clip.length;
         }
-
-        if (animator != null && !_hasSpeed)
-            Debug.LogWarning("PipAnimator: Pip's Animator controller has no float 'Speed' parameter; " +
-                             "run Tools > Clown Who Cried > Combat > Run Everything.", this);
     }
 
     private void OnEnable()

@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -8,15 +10,31 @@ using UnityEngine.SceneManagement;
 /// EventSystem too (e.g. one made automatically when someone added a Canvas), this switches the
 /// scene's copy off while playing, so there are never two. Scene files are not changed.
 ///
+/// It also stops the arrow keys moving between menu buttons (W/A/S/D, d-pad, stick and the
+/// mouse still work in menus; in gameplay the mouse does nothing).
+///
 /// Setup: on the EventSystem object in the GameSystems prefab.
 /// </summary>
 [RequireComponent(typeof(EventSystem))]
 public class SingleEventSystem : MonoBehaviour
 {
+    private void Awake() => RemoveArrows();
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
         DisableOthers();
+    }
+
+    private void RemoveArrows()
+    {
+        var module = GetComponent<InputSystemUIInputModule>();
+        InputAction move = module != null && module.move != null ? module.move.action : null;
+        if (move == null)
+            return;
+        for (int i = 0; i < move.bindings.Count; i++)
+            if (move.bindings[i].path.Contains("Arrow"))
+                move.ApplyBindingOverride(i, new InputBinding { overridePath = "" }); // "" = binding off.
     }
 
     private void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
@@ -31,8 +49,6 @@ public class SingleEventSystem : MonoBehaviour
             if (other == mine)
                 continue;
             other.gameObject.SetActive(false);
-            Debug.Log($"SingleEventSystem: switched off the extra EventSystem '{other.name}' in this scene " +
-                      "(the GameSystems prefab already has one). You can delete it from the scene.");
         }
         EventSystem.current = mine;
     }

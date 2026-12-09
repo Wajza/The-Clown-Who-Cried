@@ -63,10 +63,7 @@ public class DialogueRunner : MonoBehaviour
         if (IsRunning)
             return false;
         if (dialogue == null || dialogue.lines.Count == 0)
-        {
-            Debug.LogWarning("DialogueRunner: the dialogue is missing or has no lines.", this);
             return false;
-        }
 
         _routine = StartCoroutine(RunDialogue(dialogue, onFinished));
         return true;
@@ -153,6 +150,7 @@ public class DialogueRunner : MonoBehaviour
         DialogueData current = first;
         while (current != null)
         {
+            ui.SetStoryPicture(current.storyPicture); // Storybook page, or none.
             foreach (DialogueData.Line line in current.lines)
                 yield return PlayLine(line);
 
@@ -184,6 +182,7 @@ public class DialogueRunner : MonoBehaviour
         IsTyping = true;
         int total = ui.CharacterCount;
         float typed = 0f;
+        var voice = new DialogueVoice(line.speaker);
         while (ui.VisibleCharacters < total)
         {
             if (_advanceRequested) // Player is impatient: show the whole line now.
@@ -193,7 +192,9 @@ public class DialogueRunner : MonoBehaviour
             }
 
             typed += charactersPerSecond * Time.unscaledDeltaTime;
+            int before = ui.VisibleCharacters;
             ui.VisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(typed));
+            voice.LettersShown(ui, before, ui.VisibleCharacters);
             yield return null;
         }
         ui.VisibleCharacters = total;
@@ -209,9 +210,7 @@ public class DialogueRunner : MonoBehaviour
 
     private IEnumerator AskChoice(List<DialogueData.Choice> choices, Action<int> onPicked)
     {
-        int count = Mathf.Min(choices.Count, ui.MaxChoices);
-        if (choices.Count > ui.MaxChoices)
-            Debug.LogWarning($"DialogueRunner: only the first {ui.MaxChoices} choices fit in the box.", this);
+        int count = Mathf.Min(choices.Count, ui.MaxChoices); // Only this many fit in the box.
 
         var answers = new List<string>();
         for (int i = 0; i < count; i++)

@@ -61,6 +61,16 @@ public class AudioManager : MonoBehaviour
             Instance.PlaySfx(id);
     }
 
+    /// <summary>Plays a sound effect with its volume and pitch scaled (e.g. a quieter far-away enemy, a voice's pitch).</summary>
+    public static void Play(string id, float volumeScale, float pitch)
+    {
+        if (Instance == null)
+            return;
+        AudioSource source = Instance.PlaySfx(id, volumeScale);
+        if (source != null)
+            source.pitch *= pitch;
+    }
+
     public AudioSource PlaySfx(string id, float volumeScale = 1f)
     {
         SoundLibrary.Entry entry = Find(id);
@@ -129,7 +139,6 @@ public class AudioManager : MonoBehaviour
     private int _nextSfx;
     private bool _paused;
     private readonly List<string> _recent = new List<string>();
-    private readonly HashSet<string> _warned = new HashSet<string>();
 
     // ------------------------------------------------------------------ Unity lifecycle
 
@@ -199,10 +208,7 @@ public class AudioManager : MonoBehaviour
 
     private SoundLibrary.Entry Find(string id)
     {
-        SoundLibrary.Entry entry = library != null ? library.Find(id) : null;
-        if (entry == null && _warned.Add(id ?? "(null)"))
-            Debug.LogWarning($"AudioManager: no sound '{id}' in the SoundLibrary.", this);
-        return entry;
+        return library != null ? library.Find(id) : null;
     }
 
     private AudioSource CreateSource(string name, bool loop)

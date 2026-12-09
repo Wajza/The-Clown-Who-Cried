@@ -5,7 +5,7 @@ using UnityEngine.UI;
 /// <summary>
 /// The title screen's buttons. Lives in the Title scene (on its canvas).
 ///
-///   New Game   starts from the first level (GameManager.NewGame). If a save exists, it asks
+///   New Game   plays the storybook intro, then starts the first level (GameManager.NewGame). If a save exists, it asks
 ///              "Start a new game?" first, because the old save will be replaced.
 ///   Continue   loads the save (GameManager.ContinueGame). Greyed out when there's no save.
 ///   Settings   opens the shared Settings screen (MenuController). When it closes, the
@@ -99,7 +99,6 @@ public class TitleScreen : MonoBehaviour
 
     public void OnQuit()
     {
-        Debug.Log("TitleScreen: Quit (closes the game in a build; does nothing in the Editor).");
         Application.Quit();
     }
 
@@ -107,7 +106,7 @@ public class TitleScreen : MonoBehaviour
 
     private void StartNewGame()
     {
-        if (GameManager.Instance != null && !GameManager.Instance.NewGame())
+        if (GameManager.Instance != null && !GameManager.Instance.NewGame(withIntro: true))
             Select(newGameButton); // First scene missing: stay here (the error is in the Console).
     }
 

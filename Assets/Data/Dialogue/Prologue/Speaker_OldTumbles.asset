@@ -15,3 +15,6 @@ MonoBehaviour:
   displayName: Old Tumbles
   portrait: {fileID: 0}
   nameColor: {r: 0.9, g: 0.85, b: 0.5, a: 1}
+  voiceSound: voice_no
+  voicePitch: 0.7
+  voiceVolume: 0.6

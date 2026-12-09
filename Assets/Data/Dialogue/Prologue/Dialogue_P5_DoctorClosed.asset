@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 0}
-    text: '(A sign on the door: "Dr. Mellow - back after your Reflex Check!")'
+    text: '(A note on the door: "Gone to fetch an old book! Old Tumbles will check your reflexes. - Dr. Pennywhistle")'
   choices: []
   setFlagWhenFinished: 

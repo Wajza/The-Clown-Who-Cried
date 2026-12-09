@@ -23,6 +23,9 @@ public class Checkpoint : SpawnPoint
     [SerializeField, Tooltip("Save the game to disk when Pip touches this.")]
     private bool saveOnReach = true;
 
+    [SerializeField, Tooltip("Hide everything drawn on this checkpoint and its children while playing.")]
+    private bool invisible = true;
+
     [SerializeField, Tooltip("Optional: sprite renderer that changes when the checkpoint is reached.")]
     private SpriteRenderer spriteRenderer;
 
@@ -40,6 +43,11 @@ public class Checkpoint : SpawnPoint
         GetComponent<Collider2D>().isTrigger = true; // Pip walks through it, not into it.
         if (spriteRenderer != null)
             _inactiveSprite = spriteRenderer.sprite;
+
+        // Checkpoints are invisible in the game: hide any post/label art on it or its children.
+        if (invisible)
+            foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+                r.enabled = false;
     }
 
     protected override void OnEnable()

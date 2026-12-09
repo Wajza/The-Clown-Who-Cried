@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 76e074816f652d145b8f4c1d1b3ef41b, type: 2}
-    text: Welcome to my Crooked Mirror Maze, little clown.
+    text: 'Mirrors, mirrors! Ooh, a crying-face act? Ha! I love it.'
   - speaker: {fileID: 11400000, guid: 76e074816f652d145b8f4c1d1b3ef41b, type: 2}
-    text: 'Take this gift: Blue Sight. It shows what is real and what only pretends
-      to be.'
+    text: 'Welcome to my Crooked Mirror Maze, little clown. Some mirrors are real. Some are only paintings.'
   - speaker: {fileID: 11400000, guid: 76e074816f652d145b8f4c1d1b3ef41b, type: 2}
-    text: Real mirrors take you places. Fake ones just stare back.
+    text: 'Take this gift: Blue Sight. It shows what is real and what only pretends to be.'
+  - speaker: {fileID: 11400000, guid: 76e074816f652d145b8f4c1d1b3ef41b, type: 2}
+    text: 'Real mirrors take you places. Fake ones just stare back.'
   choices: []
   setFlagWhenFinished: 

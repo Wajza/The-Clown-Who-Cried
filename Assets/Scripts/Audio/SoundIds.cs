@@ -30,21 +30,42 @@ public static class SoundIds
     public const string TearFull = "sfx_tear_full";
     public const string BlueSightOn = "sfx_bluesight_on";
     public const string BlueSightOff = "sfx_bluesight_off";
+    public const string BlueSightHum = "amb_bluesight_hum"; // Loops while Blue Sight is on (BlueSightFx).
     public const string Hazard = "sfx_hazard";
     public const string Fragment = "sfx_fragment";
 
     // ---- World (teammate's static events; WorldSounds) and my task objects
     public const string Pickup = "sfx_pickup";
+    public const string CottonCandy = "sfx_cotton_candy";
+    public const string Popper = "sfx_popper";
     public const string Bomb = "sfx_bomb";
     public const string Cannon = "sfx_cannon";
     public const string Checkpoint = "sfx_checkpoint";
     public const string Break = "sfx_break";
+    public const string BalloonPop = "sfx_balloon_pop";
+    public const string PotBreak = "sfx_pot_break";
     public const string Switch = "sfx_switch";
     public const string Mirror = "sfx_mirror";
+    public const string MirrorCrack = "sfx_mirror_crack";
     public const string BoxPick = "sfx_box_pick";
     public const string BoxDeliver = "sfx_box_deliver";
     public const string RhythmHit = "sfx_rhythm_hit";
     public const string RhythmMiss = "sfx_rhythm_miss";
+
+    // ---- Enemies (EnemyBase: warning before an attack, the attack itself, popping)
+    public const string EnemyPop = "sfx_enemy_pop";
+    public const string JackRattle = "sfx_jack_rattle";
+    public const string JackSpring = "sfx_jack_spring";
+    public const string PieWindup = "sfx_pie_windup";
+    public const string PieThrow = "sfx_pie_throw";
+    public const string PieSplat = "sfx_pie_splat";
+    public const string WobblerWobble = "sfx_wobbler_wobble";
+    public const string WobblerHop = "sfx_wobbler_hop";
+
+    // ---- Dialogue voices (one syllable, pitched per speaker; DialogueVoice)
+    public const string VoiceNi = "voice_ni";
+    public const string VoiceNa = "voice_na";
+    public const string VoiceNo = "voice_no";
 
     // ---- Boss (Chortle's events; BossSounds)
     public const string BossWarn = "sfx_boss_warn";
@@ -60,6 +81,14 @@ public static class SoundIds
     public const string TaskDone = "jingle_task_done";
     public const string TaskFail = "jingle_task_fail";
     public const string PageFound = "jingle_page";
+    public const string JournalNew = "ui_journal_new"; // The "new journal page" card (JournalNotifier).
+
+    // ---- Story intro (StoryIntro)
+    public const string PageTurn = "sfx_page_turn";
+    public const string PageRip = "sfx_page_rip";
+    public const string LanternGlow = "sfx_lantern_glow";
+    public const string LanternOut = "sfx_lantern_out";
+    public const string WeepingRain = "amb_weeping_rain"; // Loops while the Weeping page is open.
 
     /// <summary>All music ids (used by the setup tool and the test).</summary>
     public static readonly string[] AllMusic =
@@ -70,8 +99,11 @@ public static class SoundIds
     /// <summary>All sound effect ids.</summary>
     public static readonly string[] AllSfx =
     {
-        Jump, Land, Dash, Swing, Hit, Pogo, CoinThrow, StarLost, Death, Shield, TearBurst, TearFull, BlueSightOn, BlueSightOff,
-        Hazard, Fragment, Pickup, Bomb, Cannon, Checkpoint, Break, Switch, Mirror, BoxPick, BoxDeliver, RhythmHit, RhythmMiss,
-        BossWarn, BossAttack, BossPhase, BossDefeat, UiPause, UiUnpause, UiDialogue, TaskNew, TaskDone, TaskFail, PageFound,
+        Jump, Land, Dash, Swing, Hit, Pogo, CoinThrow, StarLost, Death, Shield, TearBurst, TearFull, BlueSightOn, BlueSightOff, BlueSightHum,
+        Hazard, Fragment, Pickup, CottonCandy, Popper, Bomb, Cannon, Checkpoint, Break, BalloonPop, PotBreak, Switch, Mirror, MirrorCrack, BoxPick, BoxDeliver, RhythmHit, RhythmMiss,
+        BossWarn, BossAttack, BossPhase, BossDefeat,
+        EnemyPop, JackRattle, JackSpring, PieWindup, PieThrow, PieSplat, WobblerWobble, WobblerHop,
+        VoiceNi, VoiceNa, VoiceNo, UiPause, UiUnpause, UiDialogue, TaskNew, TaskDone, TaskFail, PageFound, JournalNew,
+        PageTurn, PageRip, LanternGlow, LanternOut, WeepingRain,
     };
 }

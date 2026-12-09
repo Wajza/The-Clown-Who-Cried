@@ -43,7 +43,7 @@ public static class BuildSmokeTest
             {
                 SaveSystem.Delete();
                 if (_backup != null && File.Exists(_backup)) File.Move(_backup, SaveSystem.SavePath);
-                Debug.Log("SMOKETEST FAIL: stuck (see the exception above)");
+                Debug.LogError("SMOKETEST FAIL: stuck (see the exception above)");
                 Application.Quit(1);
             }
         }
@@ -69,7 +69,8 @@ public static class BuildSmokeTest
             SaveSystem.Delete();
             if (File.Exists(_backup)) File.Move(_backup, SaveSystem.SavePath);
 
-            Debug.Log(_failure == null ? "SMOKETEST PASS" : $"SMOKETEST FAIL: {_failure}");
+            if (_failure != null)
+                Debug.LogError($"SMOKETEST FAIL: {_failure}");
             Application.Quit(_failure == null ? 0 : 1);
         }
 
@@ -112,7 +113,6 @@ public static class BuildSmokeTest
             while ((_scene != scene || SceneLoader.Instance == null || SceneLoader.Instance.IsLoading) && Time.realtimeSinceStartup < end)
                 yield return null;
             Require(_scene == scene, $"never reached '{scene}'");
-            Debug.Log($"SMOKETEST reached {scene}");
         }
 
         private void Require(bool ok, string what)

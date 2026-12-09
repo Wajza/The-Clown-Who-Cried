@@ -146,6 +146,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private void LoseStar()
     {
         CurrentStars = Mathf.Max(CurrentStars - 1, 0);
+        Fx.Stars((Vector2)transform.position + Vector2.up * 0.9f); // A Smile Star flies off.
         StarsChanged?.Invoke(CurrentStars, MaxStars);
         StarLost?.Invoke();
 

@@ -16,6 +16,7 @@ using UnityEngine;
 /// Setup: an empty GameObject at the wheel's centre with this script; gondolas can be anywhere
 /// (they're placed on the circle when the level starts). Optional "Spoke" art can be a child.
 /// </summary>
+[DefaultExecutionOrder(-200)] // Before Pip moves, so the gondolas and Pip move in the same step.
 public class RotatingWheel : MonoBehaviour
 {
     [SerializeField] private List<Rigidbody2D> gondolas = new List<Rigidbody2D>();
@@ -27,11 +28,17 @@ public class RotatingWheel : MonoBehaviour
     public IReadOnlyList<Rigidbody2D> Gondolas => gondolas;
 
     private float _angle;
+    private PlatformCarrier[] _carriers;
 
     private void Start()
     {
-        foreach (Rigidbody2D gondola in gondolas)
-            gondola.bodyType = RigidbodyType2D.Kinematic;
+        _carriers = new PlatformCarrier[gondolas.Count];
+        for (int i = 0; i < gondolas.Count; i++)
+        {
+            gondolas[i].bodyType = RigidbodyType2D.Kinematic;
+            gondolas[i].interpolation = RigidbodyInterpolation2D.Interpolate; // Smooth, like Pip.
+            _carriers[i] = gondolas[i].GetComponent<PlatformCarrier>();
+        }
         Place(teleport: true);
     }
 
@@ -49,6 +56,8 @@ public class RotatingWheel : MonoBehaviour
             Vector2 point = (Vector2)transform.position + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius;
             if (teleport)
                 gondolas[i].position = point;
+            else if (_carriers[i] != null)
+                _carriers[i].MoveTo(point); // Also carries Pip along smoothly.
             else
                 gondolas[i].MovePosition(point);
         }

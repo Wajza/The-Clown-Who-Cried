@@ -20,4 +20,13 @@ public class DialogueSpeaker : ScriptableObject
 
     [Tooltip("Colour of the name.")]
     public Color nameColor = Color.white;
+
+    [Header("Voice (the little \"ni ni ni\" while they talk)")]
+    [Tooltip("Sound id of one syllable: voice_ni (bright), voice_na (open), voice_no (round, deep). Empty = silent.")]
+    public string voiceSound = SoundIds.VoiceNi;
+
+    [Range(0.4f, 2f), Tooltip("1 = normal. Higher = smaller/squeakier, lower = bigger/deeper.")]
+    public float voicePitch = 1f;
+
+    [Range(0f, 1f)] public float voiceVolume = 0.6f;
 }

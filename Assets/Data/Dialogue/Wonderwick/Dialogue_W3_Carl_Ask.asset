@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: b9ae71b256615cb49a2bf0ae1bd29b37, type: 2}
-    text: The coaster's gone wild! Flip all four switches to stop it.
+    text: 'Ha! Love the tear, kid. Now, the coaster''s gone wild! Flip all four switches to stop it.'
   - speaker: {fileID: 11400000, guid: b9ae71b256615cb49a2bf0ae1bd29b37, type: 2}
-    text: Ride the Ferris wheel to reach the high ones. Then deal with whatever jumps
-      out!
+    text: 'Ride the Ferris wheel to reach the high ones. Then deal with whatever jumps out!'
   choices: []
   setFlagWhenFinished: 

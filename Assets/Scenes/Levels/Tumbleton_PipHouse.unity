@@ -2816,7 +2816,7 @@ Transform:
   m_GameObject: {fileID: 1254491204}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.432412, y: 3.99628, z: -10}
+  m_LocalPosition: {x: 11.432519, y: 3.99628, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3092,6 +3092,7 @@ GameObject:
   - component: {fileID: 1331901131}
   - component: {fileID: 1331901133}
   - component: {fileID: 1331901132}
+  - component: {fileID: 9100000031}
   m_Layer: 0
   m_Name: Mirror
   m_TagString: Untagged
@@ -3806,6 +3807,35 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 945bfc22ab103c94d98dee555418bc81, type: 3}
+--- !u!114 &9100000031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331901130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf6334796b4440c2988eecd2bb4d3516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlHint
+  title: 'Look / Talk'
+  tip: 'Walk up to things and press it.'
+  actionMap: Systems
+  actionName: Interact
+  needsAbility: 0
+  ability: 0
+  hideWhenFlag: p1_looked_in_mirror
+  hideWhenTaskDone: {fileID: 11400000, guid: 993c8f1ecc49b474b839c638fb9d05d7, type: 2}
+  stayUntilLeaving: 0
+  showDistance: 12
+  side: 1
+  offset: {x: 0, y: 0}
+  worldScale: 0.022
+  panelSprite: {fileID: 21300000, guid: 585ac66291df4d06a6dcb34ed251f000, type: 3}
+  keycapSprite: {fileID: 21300000, guid: dd812a5e24374a13b6dfc27688d0ce18, type: 3}
+  titleFont: {fileID: 11400000, guid: 2f934936d8257a844b1399e13c18da3e, type: 2}
+  bodyFont: {fileID: 11400000, guid: 5b1b3c04aac5c3c4fa06811f76d72efa, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

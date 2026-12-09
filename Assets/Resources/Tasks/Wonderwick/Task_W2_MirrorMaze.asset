@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   id: w2_mirror_maze
   title: Crooked Mirror Maze
-  description: Madame Mirabel's maze is full of tricks. Blue Sight shows the truth.
+  description: Twirl's mirror maze is full of tricks. Blue Sight shows the truth.
   objectives:
   - {fileID: 11400000, guid: f9b4896c33d4a314cb1dd173f7e0dc77, type: 2}
   setFlagWhenComplete: 

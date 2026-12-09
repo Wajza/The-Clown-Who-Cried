@@ -15,231 +15,346 @@ MonoBehaviour:
   entries:
   - id: music_title
     clips:
-    - {fileID: 8300000, guid: 37098be364e7f7e4493ea9b4433d5c6f, type: 3}
+    - {fileID: 8300000, guid: 958eb8ff1f2f47eb8c5591a63ff7912d, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: music_tumbleton
     clips:
-    - {fileID: 8300000, guid: 31f20fa1dcb87f248b14ec453f3326b3, type: 3}
+    - {fileID: 8300000, guid: 137d22701e794940bc0d8c0856393e9d, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: music_train
     clips:
-    - {fileID: 8300000, guid: 8f594d565ec72124799ec6492027053d, type: 3}
+    - {fileID: 8300000, guid: 0137be84714443f49977b3d6e22d751e, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: music_wonderwick
     clips:
-    - {fileID: 8300000, guid: 4fee2ab8eec52394ca6a319d9d0a81af, type: 3}
+    - {fileID: 8300000, guid: 14cc3d8d79874fd7b691bf5416f437df, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: music_audition
     clips:
-    - {fileID: 8300000, guid: e283326062f589f4bbf7a50878cf6c45, type: 3}
+    - {fileID: 8300000, guid: a13ac5e3ba214b4688ee55e5b8ec5e7e, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: music_boss
     clips:
-    - {fileID: 8300000, guid: 111959de57931f447b6c93ab092fe82a, type: 3}
+    - {fileID: 8300000, guid: b145b90860a04c7c9ecebeced0dfba07, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: music_boss_final
     clips:
-    - {fileID: 8300000, guid: aff9277acc5eeef44a3ab0fe9482bc98, type: 3}
+    - {fileID: 8300000, guid: 0262e07da8a7463388109bb9e2075694, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: music_end
     clips:
-    - {fileID: 8300000, guid: cda0c66c8fff68e43bd1f42cbb7e9afb, type: 3}
+    - {fileID: 8300000, guid: 95a93b55e1954bdc98f4361e7126963d, type: 3}
     volume: 0.55
     pitchVariation: 0
   - id: sfx_jump
     clips:
-    - {fileID: 8300000, guid: 42eda6c5cde01c14db979f7ac86a8e9d, type: 3}
+    - {fileID: 8300000, guid: 7517186fd1f648e78549f3e3959ed631, type: 3}
     volume: 0.8
     pitchVariation: 0.08
   - id: sfx_dash
     clips:
-    - {fileID: 8300000, guid: 6820134cf7dbbcb4bb2507e98e92b38c, type: 3}
+    - {fileID: 8300000, guid: 931c0d5a2a8547aa98fbda3ce6175607, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_swing
     clips:
-    - {fileID: 8300000, guid: aaa1b02e686b5874f88bc95eccb92df0, type: 3}
+    - {fileID: 8300000, guid: b6f08da50f82416b910a32c39c482b13, type: 3}
     volume: 0.8
     pitchVariation: 0.08
   - id: sfx_hit
     clips:
-    - {fileID: 8300000, guid: d7ac1343291e4004d8b9ba2faefd5882, type: 3}
+    - {fileID: 8300000, guid: b38ab2b2ac09431bac28dd0102644fec, type: 3}
     volume: 0.8
     pitchVariation: 0.08
   - id: sfx_pogo
     clips:
-    - {fileID: 8300000, guid: ee8f673db5b1afe4dbe6e1f94afd0f50, type: 3}
+    - {fileID: 8300000, guid: 46ede0df81d640c3b0565414c60a86c6, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_coin_throw
     clips:
-    - {fileID: 8300000, guid: 5ac1031ffcc8e58499014698bf6062b9, type: 3}
+    - {fileID: 8300000, guid: 1c9bf911507f46b3b27dcf303f3f3169, type: 3}
     volume: 0.8
     pitchVariation: 0.08
   - id: sfx_star_lost
     clips:
-    - {fileID: 8300000, guid: 5db2634c6e05a374bba498a8a891b335, type: 3}
+    - {fileID: 8300000, guid: 7c01b83625df4ad3834431fc7cfe2fae, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_death
     clips:
-    - {fileID: 8300000, guid: a13b8ba01673fda4ab4fd09006cff1a7, type: 3}
+    - {fileID: 8300000, guid: 31dc4f27210b460ab4c778d5b52b7d03, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_shield
     clips:
-    - {fileID: 8300000, guid: 31e059a6629b34148a52fbe641511298, type: 3}
-    volume: 0.8
-    pitchVariation: 0
+    - {fileID: 8300000, guid: e504c7c5dab14139a96127c6b39049f6, type: 3}
+    volume: 0.45
+    pitchVariation: 0.05
   - id: sfx_tear_burst
     clips:
-    - {fileID: 8300000, guid: 16404c5c7b5b5b44a858c10b5d10edfd, type: 3}
+    - {fileID: 8300000, guid: 3f8c9758e1b8461488cda31b9416c64e, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_tear_full
     clips:
-    - {fileID: 8300000, guid: 1f265202fd795444783774547cb6d152, type: 3}
+    - {fileID: 8300000, guid: 8a8aca2e7a4d41588632303ed80340fe, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_bluesight_on
     clips:
-    - {fileID: 8300000, guid: 75dda826d129f3840bbbc8e8512ad785, type: 3}
+    - {fileID: 8300000, guid: f7a0cec0b3cc4a8180b17c5fe41fa5da, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_bluesight_off
     clips:
-    - {fileID: 8300000, guid: 9461fe1e86d9c84409b8d8ba01ed9fb9, type: 3}
+    - {fileID: 8300000, guid: 27d215203ae3457eb436c867971b9eee, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_hazard
     clips:
-    - {fileID: 8300000, guid: 721e7b9175c8c894989a15cd05f47672, type: 3}
+    - {fileID: 8300000, guid: eb6dac1bc8014a12897cdad00e45f7ff, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_fragment
     clips:
-    - {fileID: 8300000, guid: 3d0e380569607574d95265a3a5b5631f, type: 3}
-    volume: 0.8
+    - {fileID: 8300000, guid: 1615198908384f16aa4af68e022d6b0c, type: 3}
+    volume: 0.5
     pitchVariation: 0
   - id: sfx_pickup
     clips:
-    - {fileID: 8300000, guid: 496925c6d2fce354988bc90ee078f707, type: 3}
-    volume: 0.8
+    - {fileID: 8300000, guid: b28ce1d3f1194071a034e11c9c9a65af, type: 3}
+    volume: 0.45
     pitchVariation: 0.08
   - id: sfx_bomb
     clips:
-    - {fileID: 8300000, guid: d889835dba4caff4b930f74120715b8f, type: 3}
-    volume: 0.8
-    pitchVariation: 0
+    - {fileID: 8300000, guid: bd455f878c38497ca71479a768004365, type: 3}
+    volume: 0.5
+    pitchVariation: 0.08
   - id: sfx_cannon
     clips:
-    - {fileID: 8300000, guid: e5025d500a4328b4e9614a1dac2e6b0d, type: 3}
-    volume: 0.8
-    pitchVariation: 0
+    - {fileID: 8300000, guid: e6d90d828ac2480cab9493f8f565fb20, type: 3}
+    volume: 0.45
+    pitchVariation: 0.08
   - id: sfx_checkpoint
     clips:
-    - {fileID: 8300000, guid: 1516c1e9051f622448d67d2fad22ba9e, type: 3}
+    - {fileID: 8300000, guid: 336e6461fba54d22891e058c75a58743, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_break
     clips:
-    - {fileID: 8300000, guid: c97ba29fd9d5aa84394c4744bf614f0c, type: 3}
+    - {fileID: 8300000, guid: 4b89804433244df4a21cadaf33bb745c, type: 3}
     volume: 0.8
     pitchVariation: 0.08
+  - id: sfx_balloon_pop
+    clips:
+    - {fileID: 8300000, guid: 3e5a1c0b7d2f4a6e9b8c1d0f2a3b4c5d, type: 3}
+    volume: 0.45
+    pitchVariation: 0.12
+  - id: sfx_pot_break
+    clips:
+    - {fileID: 8300000, guid: 7c1e2d3f4a5b46c7a8b9c0d1e2f3a4b5, type: 3}
+    volume: 0.5
+    pitchVariation: 0.1
   - id: sfx_switch
     clips:
-    - {fileID: 8300000, guid: 8ff98acd4dcf6c34f9173f373de2425a, type: 3}
+    - {fileID: 8300000, guid: 44b8a06f1eaa45cab91d6a7c16493f39, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_mirror
     clips:
-    - {fileID: 8300000, guid: 5084ad2e660bff24aaef6bdc174c0666, type: 3}
-    volume: 0.8
-    pitchVariation: 0
+    - {fileID: 8300000, guid: 2a7c9e1f3b5d4c6e8f0a1b2c3d4e5f60, type: 3}
+    volume: 0.5
+    pitchVariation: 0.05
+  - id: sfx_mirror_crack
+    clips:
+    - {fileID: 8300000, guid: 6b8d0f2a4c6e4a8c9e1f3a5b7c9d0e2f, type: 3}
+    volume: 0.55
+    pitchVariation: 0.06
   - id: sfx_box_pick
     clips:
-    - {fileID: 8300000, guid: 27a2dfb835964cf49ae13f040f70f287, type: 3}
+    - {fileID: 8300000, guid: d087eb96cffd4190bb69d81b2c8b43cf, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_box_deliver
     clips:
-    - {fileID: 8300000, guid: 3536ea11d4469d446aaa19fb06040242, type: 3}
-    volume: 0.8
+    - {fileID: 8300000, guid: 9d4f2a6b8c1e43f5a7b0c2d4e6f81a3c, type: 3}
+    volume: 0.5
     pitchVariation: 0
   - id: sfx_rhythm_hit
     clips:
-    - {fileID: 8300000, guid: 5b0fe0a5bb70a134a92a7b899a939013, type: 3}
+    - {fileID: 8300000, guid: a07c809b627d43fa9e86bbecbb264e4c, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_rhythm_miss
     clips:
-    - {fileID: 8300000, guid: 435be7fa1d17943448e221ad8993e7d3, type: 3}
+    - {fileID: 8300000, guid: 54d0d07b7ae84c0dbbc6ed4ef87cc9d7, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_boss_warn
     clips:
-    - {fileID: 8300000, guid: 28927c8421e405a4a9e58c837bad32f3, type: 3}
-    volume: 0.8
+    - {fileID: 8300000, guid: 0bcc83684aa44e778811d04b500cd17a, type: 3}
+    volume: 0.5
     pitchVariation: 0
   - id: sfx_boss_attack
     clips:
-    - {fileID: 8300000, guid: 0d4918c507274a040b06c73237a94ddf, type: 3}
-    volume: 0.8
-    pitchVariation: 0
+    - {fileID: 8300000, guid: 53c43c92d4ba4711b1c362649b214924, type: 3}
+    volume: 0.5
+    pitchVariation: 0.05
   - id: sfx_boss_phase
     clips:
-    - {fileID: 8300000, guid: 55085ce4583a33345899a05cd1575aaf, type: 3}
+    - {fileID: 8300000, guid: 8d107532a3c74460a93efcf2fbafb46b, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_boss_defeat
     clips:
-    - {fileID: 8300000, guid: 8de6f45b4fccfee49863bd0913264343, type: 3}
+    - {fileID: 8300000, guid: c257562fa32e48fa9a728ee6ac055b21, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: ui_pause
     clips:
-    - {fileID: 8300000, guid: 50daf469a89ea4241a55704356f3fd0c, type: 3}
+    - {fileID: 8300000, guid: f1dcdf7b107e47118549715c15884072, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: ui_unpause
     clips:
-    - {fileID: 8300000, guid: 3828be0f206309c4ab75a999ce8cca28, type: 3}
+    - {fileID: 8300000, guid: 02e4634ebf8f4dd7b1674f456dcbdf3d, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: ui_dialogue
     clips:
-    - {fileID: 8300000, guid: 00da57fb5beb6e148b9f83180f2cc322, type: 3}
+    - {fileID: 8300000, guid: c7cdcb9160fe42dcba0f7ad74e435115, type: 3}
     volume: 0.8
     pitchVariation: 0.08
   - id: jingle_task_new
     clips:
-    - {fileID: 8300000, guid: e0f38e41bbed59d4d97fbb57de65cdd8, type: 3}
+    - {fileID: 8300000, guid: 87c39df66d5a4cefb66778d6c8b02100, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: jingle_task_done
     clips:
-    - {fileID: 8300000, guid: 2a01f4eec70560045b6f15c062202b61, type: 3}
+    - {fileID: 8300000, guid: 633d7c1799634521a25767303e725427, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: jingle_task_fail
     clips:
-    - {fileID: 8300000, guid: 2512e896aabd3174fbab4c32938a39b2, type: 3}
+    - {fileID: 8300000, guid: c3110d180fa140dc92542d62a764d720, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: jingle_page
     clips:
-    - {fileID: 8300000, guid: 7d1fa70b4d25986418f6cbec443afe95, type: 3}
+    - {fileID: 8300000, guid: 2823ed48b8504005a2bf5239cccd5345, type: 3}
     volume: 0.8
     pitchVariation: 0
   - id: sfx_land
     clips:
-    - {fileID: 8300000, guid: 73ca0481bb07dde49bd04070441f8ee0, type: 3}
+    - {fileID: 8300000, guid: f209d175e8974982b42961b79377451e, type: 3}
     volume: 0.8
+    pitchVariation: 0
+  - id: sfx_enemy_pop
+    clips:
+    - {fileID: 8300000, guid: 83410da5132b4be5b0350bd9718dd501, type: 3}
+    volume: 0.45
+    pitchVariation: 0.1
+  - id: sfx_jack_rattle
+    clips:
+    - {fileID: 8300000, guid: c318d09da7654c83930e416251ed8695, type: 3}
+    volume: 0.4
+    pitchVariation: 0.06
+  - id: sfx_jack_spring
+    clips:
+    - {fileID: 8300000, guid: 160211dd0ae744798ab45380f6c156f1, type: 3}
+    volume: 0.45
+    pitchVariation: 0.08
+  - id: sfx_pie_windup
+    clips:
+    - {fileID: 8300000, guid: f19010e2ad9947e9952ac4a13b2d86cb, type: 3}
+    volume: 0.35
+    pitchVariation: 0.08
+  - id: sfx_pie_throw
+    clips:
+    - {fileID: 8300000, guid: 4009707aeb454cbcafce59f10499b1a6, type: 3}
+    volume: 0.4
+    pitchVariation: 0.1
+  - id: sfx_pie_splat
+    clips:
+    - {fileID: 8300000, guid: 328ad760fe6548e987fe66db77baf219, type: 3}
+    volume: 0.45
+    pitchVariation: 0.1
+  - id: sfx_wobbler_wobble
+    clips:
+    - {fileID: 8300000, guid: 1ea9f02567f64526b51f13ebabf2519f, type: 3}
+    volume: 0.4
+    pitchVariation: 0.06
+  - id: sfx_wobbler_hop
+    clips:
+    - {fileID: 8300000, guid: 848a0ada2e3341eb84f6cde9084563f3, type: 3}
+    volume: 0.4
+    pitchVariation: 0.1
+  - id: voice_ni
+    clips:
+    - {fileID: 8300000, guid: 5958dc86a7664458a0be82b964a4c888, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - id: voice_na
+    clips:
+    - {fileID: 8300000, guid: 3735567d266c47b1b18ae968afcba49d, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - id: voice_no
+    clips:
+    - {fileID: 8300000, guid: 325a6d9cc6664f708e74b1ad02d5613f, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - id: sfx_cotton_candy
+    clips:
+    - {fileID: 8300000, guid: 9c73422db9fc4696b18dd7f15b18526a, type: 3}
+    volume: 0.5
+    pitchVariation: 0.04
+  - id: sfx_popper
+    clips:
+    - {fileID: 8300000, guid: fb5ff247ecf24cda9244bab06568d1b9, type: 3}
+    volume: 0.5
+    pitchVariation: 0.06
+  - id: sfx_page_turn
+    clips:
+    - {fileID: 8300000, guid: da0c2831484c42b6979bf6b630037d7d, type: 3}
+    volume: 0.7
+    pitchVariation: 0.08
+  - id: sfx_page_rip
+    clips:
+    - {fileID: 8300000, guid: f10dfa4ec9094ea68a9aeeeb68357078, type: 3}
+    volume: 0.7
+    pitchVariation: 0.05
+  - id: sfx_lantern_glow
+    clips:
+    - {fileID: 8300000, guid: 95a744426fc041aaa23722eb24fad50d, type: 3}
+    volume: 0.6
+    pitchVariation: 0
+  - id: sfx_lantern_out
+    clips:
+    - {fileID: 8300000, guid: c89904f94dac45d6ba7b7f2b5b2c8e85, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+  - id: amb_weeping_rain
+    clips:
+    - {fileID: 8300000, guid: 51f54cc1d8804feda1f588dcad3d3192, type: 3}
+    volume: 0.45
+    pitchVariation: 0
+  - id: ui_journal_new
+    clips:
+    - {fileID: 8300000, guid: 7e49e8e8887f483599df925af0ecec68, type: 3}
+    volume: 0.6
+    pitchVariation: 0
+  - id: amb_bluesight_hum
+    clips:
+    - {fileID: 8300000, guid: 2973804a40494d679a564993c11b07c9, type: 3}
+    volume: 0.35
     pitchVariation: 0

@@ -17,6 +17,8 @@ public class EndOfDemoSequence : MonoBehaviour
 {
     [SerializeField] private CanvasGroup toBeContinued;
     [SerializeField] private RectTransform credits;
+    [SerializeField, Tooltip("Optional storybook scene shown first (Pip leaving Wonderwick).")]
+    private DialogueData story;
     [SerializeField, Min(0f)] private float holdSeconds = 2.5f;
     [SerializeField, Min(1f), Tooltip("UI pixels per second.")]
     private float scrollSpeed = 30f;
@@ -27,6 +29,8 @@ public class EndOfDemoSequence : MonoBehaviour
 
     private void Update()
     {
+        if (_storyPlaying || Time.frameCount <= _storyEndFrame + 1)
+            return; // The story's own Advance presses mustn't skip the credits.
         if (!Finished && Time.frameCount > _startFrame + 1 &&
             (SystemInput.WasPressed(SystemInput.Advance) || SystemInput.WasPressed(SystemInput.Pause)))
             Skip();
@@ -39,17 +43,34 @@ public class EndOfDemoSequence : MonoBehaviour
             return;
         Finished = true;
         StopAllCoroutines();
+        if (_storyPlaying && DialogueRunner.Instance != null)
+            DialogueRunner.Instance.StopDialogue();
+        _storyPlaying = false;
         if (GameManager.Instance != null)
             GameManager.Instance.ReturnToTitle();
     }
 
     private int _startFrame;
+    private bool _storyPlaying;
+    private int _storyEndFrame = -10;
 
     private IEnumerator Run()
     {
         _startFrame = Time.frameCount;
         float height = ((RectTransform)credits.parent).rect.height;
         credits.anchoredPosition = new Vector2(0f, -height / 2f - credits.rect.height / 2f); // Just below the screen.
+
+        // 1. The storybook page: Pip leaving Wonderwick for her next stop.
+        DialogueRunner runner = DialogueRunner.Instance;
+        if (story != null && runner != null)
+        {
+            if (toBeContinued != null)
+                toBeContinued.alpha = 0f;
+            yield return null; // Let the scene fade in first.
+            _storyPlaying = runner.StartDialogue(story, () => { _storyPlaying = false; _storyEndFrame = Time.frameCount; });
+            while (_storyPlaying)
+                yield return null;
+        }
 
         if (toBeContinued != null)
         {

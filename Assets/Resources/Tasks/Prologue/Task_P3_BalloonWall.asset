@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   id: p3_balloon_wall
   title: Pop the Balloon Wall
-  description: Balloon Betty's balloons are blocking the road.
+  description: Balloon Betty's balloons are blocking the road to the clinic.
   objectives:
   - {fileID: 11400000, guid: 2fe53f0a260fb97429ee8684010a9400, type: 2}
   setFlagWhenComplete: 
   unlockOnStart: 01000000
   unlockOnComplete: 
+  giveShieldOnComplete: 1
   city: 0
   boardOrder: 3
   showOnTaskBoard: 1

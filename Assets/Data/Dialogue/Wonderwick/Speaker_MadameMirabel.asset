@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c04e0abaf4718f04692db3b380931a75, type: 3}
   m_Name: Speaker_MadameMirabel
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSpeaker
-  displayName: Madame Mirabel
+  displayName: Twirl
   portrait: {fileID: 0}
   nameColor: {r: 0.7, g: 0.7, b: 1, a: 1}
+  voiceSound: voice_ni
+  voicePitch: 0.95
+  voiceVolume: 0.6

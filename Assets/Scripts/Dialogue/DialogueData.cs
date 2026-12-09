@@ -56,5 +56,9 @@ public class DialogueData : ScriptableObject
     [Tooltip("Optional flag set when this conversation's lines are finished (e.g. 'met_mayor').")]
     public string setFlagWhenFinished;
 
+    [Tooltip("Optional story picture (Assets/Art/Cutscenes). Shown full screen while these lines play, " +
+             "with the text box above it, like a page of a storybook.")]
+    public Sprite storyPicture;
+
     public bool HasChoices => choices != null && choices.Count > 0;
 }

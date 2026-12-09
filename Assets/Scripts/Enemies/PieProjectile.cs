@@ -15,6 +15,8 @@ public class PieProjectile : MonoBehaviour
     private float lifetime = 6f;
     [SerializeField, Tooltip("Optional splat effect spawned where the pie hits.")]
     private GameObject splatEffectPrefab;
+    [SerializeField, Tooltip("Mirror the sprite when flying left (for art that faces right, e.g. the rubber chicken).")]
+    private bool flipWhenMovingLeft;
 
     private Vector2 _velocity;
     private float _gravity;
@@ -44,6 +46,10 @@ public class PieProjectile : MonoBehaviour
         _playerLayer = playerLayer;
         _hitLayers = playerLayer | groundLayer;
         _dieAt = Time.time + lifetime;
+
+        if (flipWhenMovingLeft && velocity.x < 0f)
+            foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
+                sr.flipX = !sr.flipX;
     }
 
     private void Update()
@@ -58,7 +64,8 @@ public class PieProjectile : MonoBehaviour
         Vector2 step = _velocity * Time.deltaTime;
         Vector2 position = transform.position;
 
-        RaycastHit2D hit = Physics2D.CircleCast(position, radius, step.normalized, step.magnitude, _hitLayers);
+        // Pass-through colliders (Chortle's arena platforms) never stop it.
+        RaycastHit2D hit = BossPassThrough.CircleCast(position, radius, step.normalized, step.magnitude, _hitLayers);
         if (hit.collider != null)
         {
             Splat(hit);
@@ -70,6 +77,13 @@ public class PieProjectile : MonoBehaviour
 
     private void Splat(RaycastHit2D hit)
     {
+        // Splat sound, quieter when it lands far from Pip.
+        PlayerController pip = PlayerController.Current;
+        float d = pip != null ? Vector2.Distance(hit.point, pip.transform.position) : 0f;
+        float volume = 1f - Mathf.Clamp01((d - 8f) / 8f);
+        if (volume > 0.05f)
+            AudioManager.Play(SoundIds.PieSplat, volume, 1f);
+
         bool hitPlayer = (_playerLayer.value & (1 << hit.collider.gameObject.layer)) != 0;
         if (hitPlayer)
         {
@@ -80,6 +94,7 @@ public class PieProjectile : MonoBehaviour
 
         if (splatEffectPrefab != null)
             Instantiate(splatEffectPrefab, hit.point, Quaternion.identity);
+        Fx.Splat(hit.point, hit.normal);
         Destroy(gameObject);
     }
 

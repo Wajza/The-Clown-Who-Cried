@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -112,6 +113,8 @@ public class MenuController : MonoBehaviour
     /// <summary>One screen back. Leaving the last screen closes the menus (and resumes).</summary>
     public void Back()
     {
+        if (Current == Screen.Controls && controls != null && controls.HandleBack())
+            return; // Tips page -> back to the controls list.
         if (_history.Count > 0)
             Show(_history.Pop(), remember: false);
         else
@@ -192,6 +195,8 @@ public class MenuController : MonoBehaviour
 
         Current = screen;
         pausePanel.SetActive(screen == Screen.Pause);
+        if (screen == Screen.Pause)
+            MarkJournalButton();
         journal.gameObject.SetActive(screen == Screen.Journal);
         settings.gameObject.SetActive(screen == Screen.Settings);
         if (controls != null)
@@ -209,6 +214,18 @@ public class MenuController : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(select);
 
         ScreenChanged?.Invoke(screen);
+    }
+
+    private string _journalLabel;
+
+    /// <summary>"Journal" on the pause menu, or "Journal (new page!)" while a found page is unread.</summary>
+    private void MarkJournalButton()
+    {
+        TMP_Text label = journalButton != null ? journalButton.GetComponentInChildren<TMP_Text>(true) : null;
+        if (label == null)
+            return;
+        _journalLabel ??= label.text;
+        label.text = JournalPages.HasUnread ? _journalLabel + "  <size=70%>(new page!)</size>" : _journalLabel;
     }
 
     // ------------------------------------------------------------------ Pausing

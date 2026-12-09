@@ -159,15 +159,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Wonderwick
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0228d33b759924d8767bc614d63556, type: 2}
-  m_sharedMaterial: {fileID: -1367649687614917128, guid: ce0228d33b759924d8767bc614d63556, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f934936d8257a844b1399e13c18da3e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: a16edfb9418073a4d86a851a15aa1eeb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.99, g: 0.89, b: 0.68, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -184,12 +184,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 8
-  m_fontSizeBase: 8
+  m_fontSize: 9
+  m_fontSizeBase: 9
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 6
+  m_fontSizeMax: 9
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -253,8 +253,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 1}
+  m_SizeDelta: {x: -12, y: -2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1033302201
 GameObject:
@@ -290,8 +290,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 1}
+  m_SizeDelta: {x: -12, y: -2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1033302203
 CanvasRenderer:
@@ -323,15 +323,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Tumbleton
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0228d33b759924d8767bc614d63556, type: 2}
-  m_sharedMaterial: {fileID: -1367649687614917128, guid: ce0228d33b759924d8767bc614d63556, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f934936d8257a844b1399e13c18da3e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: a16edfb9418073a4d86a851a15aa1eeb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.99, g: 0.89, b: 0.68, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -348,12 +348,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 8
-  m_fontSizeBase: 8
+  m_fontSize: 9
+  m_fontSizeBase: 9
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 6
+  m_fontSizeMax: 9
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -522,6 +522,7 @@ GameObject:
   - component: {fileID: 1534929366}
   - component: {fileID: 1534929368}
   - component: {fileID: 1534929365}
+  - component: {fileID: 1534929369}
   m_Layer: 0
   m_Name: Station_Tumbleton
   m_TagString: Untagged
@@ -547,7 +548,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 110, y: 18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1534929365
 MonoBehaviour:
@@ -589,7 +590,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2a5002762f40fd346bac0c0e02867d00, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bf1d5011f3c4415384e39660eb52c581, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -626,7 +627,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 0.25, g: 0.2, b: 0.35, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.6, b: 0.2, a: 1}
@@ -636,9 +637,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 67996dec27c24bb2a24d89a8c6f15381, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 21aee9bad376455291ca3a40e556dde5, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 67996dec27c24bb2a24d89a8c6f15381, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -663,6 +664,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1534929369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1534929363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb34c9b2cd8d462e9238ef8c6af00740, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedButton
+  disabledAlpha: 0.45
 --- !u!1 &1637822638
 GameObject:
   m_ObjectHideFlags: 0
@@ -706,6 +720,7 @@ MonoBehaviour:
       lockedDialogue: {fileID: 0}
     button: {fileID: 1534929368}
     label: {fileID: 1033302204}
+    firstTripStory: {fileID: 0}
   - displayName: Wonderwick
     destination:
       sceneName: Wonderwick_Hub
@@ -716,6 +731,7 @@ MonoBehaviour:
       lockedDialogue: {fileID: 0}
     button: {fileID: 1981550116}
     label: {fileID: 110524427}
+    firstTripStory: {fileID: 11400000, guid: b48cb874056147cab12a80412c9dcc2d, type: 2}
 --- !u!114 &1637822640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -814,6 +830,7 @@ GameObject:
   - component: {fileID: 1981550114}
   - component: {fileID: 1981550116}
   - component: {fileID: 1981550113}
+  - component: {fileID: 1981550117}
   m_Layer: 0
   m_Name: Station_Wonderwick
   m_TagString: Untagged
@@ -839,7 +856,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 110, y: 18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1981550113
 MonoBehaviour:
@@ -881,7 +898,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2a5002762f40fd346bac0c0e02867d00, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bf1d5011f3c4415384e39660eb52c581, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -918,7 +935,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 0.25, g: 0.2, b: 0.35, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.6, b: 0.2, a: 1}
@@ -928,9 +945,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 67996dec27c24bb2a24d89a8c6f15381, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 21aee9bad376455291ca3a40e556dde5, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 67996dec27c24bb2a24d89a8c6f15381, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -955,6 +972,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1981550117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981550111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb34c9b2cd8d462e9238ef8c6af00740, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedButton
+  disabledAlpha: 0.45
 --- !u!1 &1988197077
 GameObject:
   m_ObjectHideFlags: 0
@@ -983,7 +1013,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.16, g: 0.12, b: 0.22, a: 1}
+  m_BackGroundColor: {r: 0.23, g: 0.09, b: 0.19, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1108,22 +1138,22 @@ MonoBehaviour:
 
     Where to?'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ce0228d33b759924d8767bc614d63556, type: 2}
-  m_sharedMaterial: {fileID: -1367649687614917128, guid: ce0228d33b759924d8767bc614d63556, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f934936d8257a844b1399e13c18da3e, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: a16edfb9418073a4d86a851a15aa1eeb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4283226623
-  m_fontColor: {r: 1, g: 0.85, b: 0.3, a: 1}
-  m_enableVertexGradient: 0
+  m_fontColor: {r: 0.99, g: 0.89, b: 0.68, a: 1}
+  m_enableVertexGradient: 1
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+    topLeft: {r: 0.99, g: 0.89, b: 0.68, a: 1}
+    topRight: {r: 0.99, g: 0.89, b: 0.68, a: 1}
+    bottomLeft: {r: 0.97, g: 0.79, b: 0.49, a: 1}
+    bottomRight: {r: 0.97, g: 0.79, b: 0.49, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
@@ -1133,8 +1163,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
-  m_fontSizeBase: 16
+  m_fontSize: 19
+  m_fontSizeBase: 19
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

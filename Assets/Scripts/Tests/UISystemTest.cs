@@ -107,7 +107,7 @@ public class UISystemTest : SystemTestBase
         Check("Tear Gauge shown and matches", tear.ContentVisible && Mathf.Approximately(tear.ShownFill, (float)gauge.Value / gauge.MaxValue));
         Check("Blue Sight meter shown and full", blue.ContentVisible && Mathf.Approximately(blue.ShownFill, 1f));
         Check("Coins hidden: this Pip has no coin thrower", !coins.ContentVisible);
-        Check("Fragments shown: x 0", fragments.ContentVisible && fragments.ShownText == "x 0");
+        Check("Fragments hidden until the first one", !fragments.ContentVisible && fragments.ShownText == "x 0");
 
         // Lose a star: the star row and the Tear Gauge (which fills when Pip is hurt) update.
         int before = health.CurrentStars;
@@ -121,7 +121,7 @@ public class UISystemTest : SystemTestBase
 
         PlayerStarFragments.Current.Collect(FragmentId);
         yield return null;
-        Check("Collecting a fragment: x 1", fragments.ShownText == "x 1");
+        Check("Collecting a fragment shows the row: x 1", fragments.ContentVisible && fragments.ShownText == "x 1");
 
         yield return WaitUntil(() => !PlayerInputLock.IsLocked, 5f, "Pip free after the hazard hit");
         yield return new WaitForSeconds(0.3f);

@@ -79,10 +79,7 @@ public class LevelInfo : MonoBehaviour
     {
         GameSettings settings = GameSettings.Instance;
         if (settings == null || settings.playerPrefab == null)
-        {
-            Debug.LogError("LevelInfo: no Player Prefab in Assets/Resources/GameSettings, so there's no Pip.", this);
             return;
-        }
 
         PlayerController pip = Instantiate(settings.playerPrefab, transform.position, Quaternion.identity);
         pip.name = "Pip";

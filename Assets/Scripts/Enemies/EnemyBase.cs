@@ -68,6 +68,18 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable, IStunnable
     [SerializeField] private Color stunnedColor = new Color(0.6f, 0.75f, 1f);
     [SerializeField, Tooltip("Optional child object (e.g. a '!' sign) shown during attack warnings.")]
     private GameObject warningSign;
+    [SerializeField, Tooltip("The warning sign floats this far above the top of the enemy's art (so it never covers it).")]
+    private float warningSignGap = 0.25f;
+
+    [Header("Sounds (empty = this enemy's default)")]
+    [SerializeField, Tooltip("Played when the attack warning starts. Default depends on the enemy.")]
+    private string warnSound;
+    [SerializeField, Tooltip("Played the moment the attack happens. Default depends on the enemy.")]
+    private string attackSound;
+    [SerializeField, Tooltip("Played when it pops.")]
+    private string popSound;
+    [SerializeField, Min(1f), Tooltip("Heard at full volume within this distance of Pip; fades out to nothing over the same distance again.")]
+    private float hearingRange = 8f;
 
     [Header("Popping")]
     [SerializeField, Tooltip("Optional effect spawned when popping (e.g. a confetti particle prefab).")]
@@ -184,7 +196,45 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable, IStunnable
     protected virtual void FixedUpdate()
     {
         CheckContactDamage();
+        KeepAboveGround();
     }
+
+    // ------------------------------------------------------------------ Never under the floor
+
+    /// <summary>
+    /// Safety net: if the enemy ever ends up inside the floor (squeezed through the seams between
+    /// floor tiles, a hard landing...), lift it straight back up onto the floor's surface.
+    /// "Inside" = the middle of its body is inside solid ground.
+    /// </summary>
+    private void KeepAboveGround()
+    {
+        if (Body == null || BodyCollider == null || IsPopped || Body.bodyType != RigidbodyType2D.Dynamic)
+            return;
+
+        Bounds b = BodyCollider.bounds;
+        Collider2D inside = Physics2D.OverlapPoint(b.center, groundLayer);
+        if (inside == null || PlatformCarrier.AllColliders.Contains(inside))
+            return;
+
+        // Look down from well above for the top of the floor, and stand the enemy on it.
+        float lookFrom = b.center.y + b.size.y + 3f;
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(groundLayer);
+        int count = Physics2D.Raycast(new Vector2(b.center.x, lookFrom), Vector2.down, filter, _surfaceHits, b.size.y + 6f);
+        for (int i = 0; i < count; i++)
+        {
+            if (PlatformCarrier.AllColliders.Contains(_surfaceHits[i].collider) || _surfaceHits[i].fraction <= 0f)
+                continue; // Moving platforms don't count; nor does something the ray started inside (a ceiling).
+            float lift = _surfaceHits[i].point.y - b.min.y + 0.01f;
+            if (lift <= 0f || lift > b.size.y + 0.5f)
+                return; // Not sunk, or the "floor" found is really a platform far above: leave it.
+            Body.position += new Vector2(0f, lift);
+            Body.linearVelocity = new Vector2(Body.linearVelocity.x, Mathf.Max(0f, Body.linearVelocity.y));
+            return;
+        }
+    }
+
+    private readonly RaycastHit2D[] _surfaceHits = new RaycastHit2D[8];
 
     private IEnumerator RunBehaviour()
     {
@@ -201,6 +251,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable, IStunnable
 
         Health -= info.Amount;
         _hitFlashUntil = Time.time + hitFlashTime;
+        Fx.HitSpark(info.HitPoint);
 
         if (Health <= 0)
         {
@@ -263,11 +314,76 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable, IStunnable
         float duration = Mathf.Max(seconds, MinWarningTime);
         _warningUntil = Time.time + duration;
         if (warningSign != null)
+        {
             warningSign.SetActive(true);
+            PlaceWarningSign(snap: true);
+        }
+        PlaySound(string.IsNullOrEmpty(warnSound) ? DefaultWarnSound : warnSound);
         AttackWarned?.Invoke(duration);
 
         yield return new WaitForSeconds(duration);
         EndWarning();
+    }
+
+    // ------------------------------------------------------------------ Sounds
+
+    /// <summary>This enemy's warning sound when none is set in the Inspector.</summary>
+    protected virtual string DefaultWarnSound => "";
+
+    /// <summary>This enemy's attack sound when none is set in the Inspector.</summary>
+    protected virtual string DefaultAttackSound => "";
+
+    /// <summary>Where the enemy's feet are (bottom middle of its body), e.g. for landing dust.</summary>
+    protected Vector2 Feet => BodyCollider != null
+        ? new Vector2(BodyCollider.bounds.center.x, BodyCollider.bounds.min.y)
+        : (Vector2)transform.position;
+
+    /// <summary>Call the moment the attack happens (the throw, the spring, the hop).</summary>
+    protected void PlayAttackSound() => PlaySound(string.IsNullOrEmpty(attackSound) ? DefaultAttackSound : attackSound);
+
+    /// <summary>
+    /// Plays a sound from this enemy, quieter the further it is from Pip (silent when far away),
+    /// so a room full of enemies never turns into noise.
+    /// </summary>
+    protected void PlaySound(string id)
+    {
+        if (string.IsNullOrEmpty(id))
+            return;
+        float volume = 1f;
+        if (PlayerExists)
+        {
+            float d = Vector2.Distance(transform.position, Player.transform.position);
+            volume = 1f - Mathf.Clamp01((d - hearingRange) / hearingRange);
+        }
+        if (volume > 0.05f)
+            AudioManager.Play(id, volume, 1f);
+    }
+
+    // Keep the '!' just above the enemy's art. The art changes size between animation frames
+    // (hops, throws), so this follows it every frame, smoothly.
+    private void LateUpdate()
+    {
+        if (warningSign != null && warningSign.activeSelf)
+            PlaceWarningSign(snap: false);
+    }
+
+    private SpriteRenderer _warningSignSprite;
+
+    private void PlaceWarningSign(bool snap)
+    {
+        if (spriteRenderer == null || spriteRenderer.sprite == null)
+            return;
+        if (_warningSignSprite == null)
+            _warningSignSprite = warningSign.GetComponentInChildren<SpriteRenderer>(true);
+
+        Bounds art = spriteRenderer.bounds;
+        float signHalf = 0f;
+        if (_warningSignSprite != null && _warningSignSprite.sprite != null)
+            signHalf = _warningSignSprite.sprite.bounds.extents.y * Mathf.Abs(_warningSignSprite.transform.lossyScale.y);
+
+        Transform sign = warningSign.transform;
+        Vector3 target = new Vector3(art.center.x, art.max.y + warningSignGap + signHalf, sign.position.z);
+        sign.position = snap ? target : Vector3.Lerp(sign.position, target, 1f - Mathf.Exp(-20f * Time.deltaTime));
     }
 
     private void EndWarning()
@@ -323,6 +439,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable, IStunnable
 
         IsPopped = true;
         StopBehaviour();
+        PlaySound(string.IsNullOrEmpty(popSound) ? SoundIds.EnemyPop : popSound);
 
         if (popEffectPrefab != null)
             Instantiate(popEffectPrefab, BodyCollider != null ? BodyCollider.bounds.center : transform.position, Quaternion.identity);
@@ -380,7 +497,27 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable, IStunnable
         Bounds b = BodyCollider.bounds;
         Vector2 center = new Vector2(b.center.x, b.min.y);
         Vector2 size = new Vector2(b.size.x * 0.9f, 0.1f);
-        return Physics2D.OverlapBox(center, size, 0f, groundLayer) != null;
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(groundLayer);
+        int count = Physics2D.OverlapBox(center, size, 0f, filter, _groundHits);
+        for (int i = 0; i < count; i++)
+            if (!PlatformCarrier.AllColliders.Contains(_groundHits[i]))
+                return true; // Real ground (moving platforms like the wheel's gondolas don't count).
+        return false;
+    }
+
+    private readonly Collider2D[] _groundHits = new Collider2D[8];
+
+    // Start (not Awake): by now every platform in the level has registered itself.
+    private void Start() => IgnoreMovingPlatforms();
+
+    // Enemies never stand on or bump into moving platforms (the Ferris wheel's gondolas): only Pip rides them.
+    private void IgnoreMovingPlatforms()
+    {
+        foreach (Collider2D mine in GetComponentsInChildren<Collider2D>(true))
+            foreach (Collider2D platform in PlatformCarrier.AllColliders)
+                if (platform != null)
+                    Physics2D.IgnoreCollision(mine, platform, true);
     }
 
     /// <summary>Effective gravity on this enemy (tiles/s²).</summary>

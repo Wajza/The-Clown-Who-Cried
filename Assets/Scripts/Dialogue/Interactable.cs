@@ -52,7 +52,15 @@ public abstract class Interactable : MonoBehaviour
 
     protected virtual void Awake()
     {
-        GetComponent<Collider2D>().isTrigger = true; // A range, not a wall.
+        Collider2D range = GetComponent<Collider2D>();
+        range.isTrigger = true; // A range, not a wall.
+
+        // Some interactables sit on the Enemy layer so the mallet and coins can hit them (the coaster
+        // switches). Player<->Enemy contacts are switched off (EnemyPassThrough), which would also hide
+        // Pip from this range. Including the Player layer on this collider alone fixes that.
+        int player = LayerMask.NameToLayer("Player");
+        if (player >= 0)
+            range.includeLayers |= 1 << player;
         SetPromptVisible(false);
     }
 

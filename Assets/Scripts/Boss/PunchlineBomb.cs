@@ -76,7 +76,7 @@ public class PunchlineBomb : MonoBehaviour
         if (_landed)
         {
             // Ground vanished (trapdoor)? Start falling again.
-            if (Physics2D.OverlapCircle(transform.position, bodyRadius + 0.05f, _groundLayer) == null)
+            if (BossPassThrough.OverlapCircle(transform.position, bodyRadius + 0.05f, _groundLayer) == null)
             {
                 _landed = false;
                 _velocity = Vector2.zero;
@@ -93,8 +93,8 @@ public class PunchlineBomb : MonoBehaviour
         Vector2 step = _velocity * Time.deltaTime;
         Vector2 position = transform.position;
 
-        // Only ground stops the bomb; it flies through Pip.
-        RaycastHit2D hit = Physics2D.CircleCast(position, bodyRadius, step.normalized, step.magnitude, _groundLayer);
+        // Only ground stops the bomb; it flies through Pip and the arena's floating platforms.
+        RaycastHit2D hit = BossPassThrough.CircleCast(position, bodyRadius, step.normalized, step.magnitude, _groundLayer);
         if (hit.collider != null)
         {
             transform.position = hit.centroid;

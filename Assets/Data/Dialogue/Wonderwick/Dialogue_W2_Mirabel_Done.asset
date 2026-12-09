@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 76e074816f652d145b8f4c1d1b3ef41b, type: 2}
-    text: You see clearly now. Keep that gift close.
+    text: 'You see clearly now. Keep that gift close.'
+  - speaker: {fileID: 11400000, guid: 76e074816f652d145b8f4c1d1b3ef41b, type: 2}
+    text: 'Funny... nobody in Wonderwick looks at their own reflection for very long.'
   choices: []
   setFlagWhenFinished: 

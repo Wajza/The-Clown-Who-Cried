@@ -12,7 +12,7 @@ using UnityEngine.UI;
 /// always match the game: change a binding in PlayerControls.inputactions and this screen
 /// updates by itself. Keyboard + mouse go in one column, gamepad in the other.
 ///
-/// Setup: on the Controls panel inside the MenuCanvas (GameSystemsPrefabBuilder adds it).
+/// Setup: on the Controls panel inside the MenuCanvas of the GameSystems prefab.
 /// MenuController shows and hides it; the Back button calls MenuController.Back().
 /// </summary>
 public class ControlsScreen : MonoBehaviour
@@ -40,40 +40,158 @@ public class ControlsScreen : MonoBehaviour
         ("Player", "Throw", "Throw Star Coin"),
         ("Player", "BlueSight", "Blue Sight"),
         ("Player", "TearBurst", "Tear Burst (gauge full)"),
-        ("Systems", "Interact", "Talk / use"),
+        ("Systems", "Interact", "Talk / use / door"),
+        ("Systems", "Advance", "Next line (talking)"),
         ("Systems", "Journal", "Journal"),
+        ("Systems", "PageLeft", "Journal page left"),
+        ("Systems", "PageRight", "Journal page right"),
         ("Systems", "Pause", "Pause"),
+        ("Systems", "Back", "Back (menus)"),
     };
 
-    private const string Tips =
-        "<color=#FFD94D>TIPS</color>\n" +
-        "Hold Up + Swing: hit above you.\n" +
-        "In the air, hold Down + Swing: pogo bounce.\n" +
-        "Hold Up + Throw: throw a coin upward.\n" +
-        "Abilities are earned on the way: Dash from Officer Honk, Star Coins from\n" +
-        "Balloon Betty, the mallet from Old Tumbles, Tear Burst from Dr. Mellow,\n" +
-        "and Blue Sight from Madame Mirabel (Mirror Maze).\n" +
-        "To leave Pip's house, the doctor's office or the Laugh Tower, walk out the right side.";
+    // Theme colours for the table (cream text on the velvet card).
+    private const string Gold = "#F7C97E";
+    private const string Soft = "#E9C9D8";
 
-    private void OnEnable() => Refresh();
+    private const string TipsPage =
+        "<color=" + Gold + ">MOVING AROUND</color>\n" +
+        "Hold Jump to jump higher. Tap it for a little hop.\n" +
+        "To leave a room or area, walk off its left or right edge. Hub doors: Talk / use.\n" +
+        "Checkpoints save your progress. Falling or getting hurt sends you back to the last one.\n" +
+        "\n" +
+        "<color=" + Gold + ">FIGHTING</color>\n" +
+        "Hold Up + Swing to hit above you. In the air, hold Down + Swing to pogo bounce.\n" +
+        "Hold Up + Throw to throw a Star Coin upward.\n" +
+        "Getting hurt fills the Tear Gauge. When it's full, let it out with Tear Burst!\n" +
+        "\n" +
+        "<color=" + Gold + ">EARNING ABILITIES</color>\n" +
+        "Dash: Officer Honk.   Star Coins: Balloon Betty.   Mallet: Old Tumbles.\n" +
+        "Tear Burst: Dr. Mellow.   Blue Sight (see hidden things): Madame Mirabel.\n" +
+        "\n" +
+        "<color=" + Gold + ">MENUS</color>\n" +
+        "The Journal shows your tasks. A \"!\" over a door means its task isn't finished yet.\n" +
+        "Menus also work with the mouse.";
 
-    /// <summary>Rebuilds the list from the input assets.</summary>
+    /// <summary>True while the tips page is shown instead of the controls list.</summary>
+    public bool ShowingTips { get; private set; }
+
+    /// <summary>The Tips button (made from a copy of the Back button the first time the screen opens).</summary>
+    public Button TipsButton => _tipsButton;
+
+    private Button _tipsButton;
+    private TMP_Text _title;
+    private float _listFontSize;
+    private Vector2 _centerPos, _backPairPos, _tipsPairPos; // Back alone (tips page) / Tips + Back (list).
+
+    private void OnEnable()
+    {
+        EnsureTipsButton();
+        ShowingTips = false; // Always open on the controls list.
+        Refresh();
+    }
+
+    /// <summary>The Tips button: opens the tips page (its only button is Back, which returns here).</summary>
+    public void ToggleTips()
+    {
+        ShowingTips = !ShowingTips;
+        Refresh();
+        Select(ShowingTips ? backButton : _tipsButton);
+    }
+
+    /// <summary>MenuController asks this first when Back is pressed: on the tips page, Back returns to the list.</summary>
+    public bool HandleBack()
+    {
+        if (!ShowingTips)
+            return false;
+        ShowingTips = false;
+        Refresh();
+        Select(_tipsButton);
+        return true;
+    }
+
+    private static void Select(Button button)
+    {
+        if (button != null && UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(button.gameObject);
+    }
+
+    private void EnsureTipsButton()
+    {
+        if (_tipsButton != null || backButton == null)
+            return;
+
+        foreach (TMP_Text t in GetComponentsInChildren<TMP_Text>(true))
+            if (t.name == "Title")
+                _title = t;
+
+        // A copy of the Back button, side by side with it.
+        _tipsButton = Instantiate(backButton, backButton.transform.parent);
+        _tipsButton.name = "TipsButton";
+        _tipsButton.onClick = new Button.ButtonClickedEvent(); // Drop the copied "Back" click.
+        _tipsButton.onClick.AddListener(ToggleTips);
+        TMP_Text label = _tipsButton.GetComponentInChildren<TMP_Text>(true);
+        if (label != null)
+            label.text = "Tips";
+        _tipsButton.transform.SetSiblingIndex(backButton.transform.GetSiblingIndex());
+
+        var back = (RectTransform)backButton.transform;
+        float gap = back.rect.width / 2f + 5f;
+        _centerPos = back.anchoredPosition;
+        _tipsPairPos = new Vector2(_centerPos.x - gap, _centerPos.y);
+        _backPairPos = new Vector2(_centerPos.x + gap, _centerPos.y);
+
+        // Keep the text above the buttons (it shrinks to fit there on the tips page).
+        if (listText != null)
+        {
+            _listFontSize = listText.fontSize;
+            var list = (RectTransform)listText.transform;
+            if (list.parent == back.parent && Mathf.Approximately(back.anchorMin.y, 0f) && Mathf.Approximately(list.anchorMin.y, 0f))
+            {
+                float buttonsTop = back.anchoredPosition.y + back.rect.height * (1f - back.pivot.y);
+                list.offsetMin = new Vector2(list.offsetMin.x, Mathf.Max(list.offsetMin.y, buttonsTop + 6f));
+            }
+        }
+    }
+
+    /// <summary>Rebuilds the list from the input assets (or shows the tips page).</summary>
     public void Refresh()
     {
         if (listText == null)
             return;
 
+        if (_title != null)
+            _title.text = ShowingTips ? "Tips" : "Controls";
+
+        // List: [Tips] [Back].  Tips page: just [Back] in the middle (it returns to the list).
+        if (_tipsButton != null)
+        {
+            _tipsButton.gameObject.SetActive(!ShowingTips);
+            ((RectTransform)_tipsButton.transform).anchoredPosition = _tipsPairPos;
+            ((RectTransform)backButton.transform).anchoredPosition = ShowingTips ? _centerPos : _backPairPos;
+        }
+
+        if (_listFontSize > 0f)
+        {
+            listText.enableAutoSizing = ShowingTips;
+            listText.fontSizeMax = _listFontSize;
+            listText.fontSizeMin = Mathf.Min(5f, _listFontSize);
+            listText.fontSize = _listFontSize;
+        }
+        if (ShowingTips)
+        {
+            listText.text = TipsPage;
+            return;
+        }
+
         var sb = new StringBuilder();
-        sb.AppendLine("<color=#FFD94D>ACTION<pos=42%>KEYBOARD / MOUSE<pos=74%>GAMEPAD</color>");
+        sb.AppendLine($"<color={Gold}>ACTION<pos=40%>KEYBOARD<pos=70%>GAMEPAD</color>");
         foreach ((string map, string action, string label) in Rows)
         {
             InputAction a = Find(map, action);
             if (a == null)
                 continue;
-            sb.AppendLine($"{label}<pos=42%>{Describe(a, gamepad: false)}<pos=74%>{Describe(a, gamepad: true)}");
+            sb.AppendLine($"{label}<pos=40%><color={Soft}>{Describe(a, gamepad: false)}</color><pos=70%><color={Soft}>{Describe(a, gamepad: true)}</color>");
         }
-        sb.AppendLine();
-        sb.Append(Tips);
         listText.text = sb.ToString();
     }
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   id: p4_reflex_check
   title: Reflex Check
-  description: Old Tumbles wants to see how quick Pip is.
+  description: The doctor is out, so Old Tumbles checks Pip's reflexes.
   objectives:
   - {fileID: 11400000, guid: 708fd79106bdc7d45b55bcd1d9e0f9ad, type: 2}
   setFlagWhenComplete: 

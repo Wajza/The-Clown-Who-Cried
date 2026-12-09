@@ -63,13 +63,7 @@ public class SpawnPoint : MonoBehaviour
     protected virtual void OnEnable()
     {
         if (string.IsNullOrEmpty(id))
-        {
-            Debug.LogWarning($"{GetType().Name} '{name}' has no id, so it can't be found.", this);
-            return;
-        }
-
-        if (s_all.TryGetValue(id, out SpawnPoint other) && other != this)
-            Debug.LogWarning($"Two spawn points use the id '{id}' ('{other.name}' and '{name}'). Ids must be unique.", this);
+            return; // No id, so it can't be found.
 
         s_all[id] = this;
     }

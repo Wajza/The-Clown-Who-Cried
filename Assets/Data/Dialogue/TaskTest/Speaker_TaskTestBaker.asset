@@ -15,3 +15,6 @@ MonoBehaviour:
   displayName: Baker (test)
   portrait: {fileID: 0}
   nameColor: {r: 1, g: 0.6, b: 0.7, a: 1}
+  voiceSound: voice_na
+  voicePitch: 1.0
+  voiceVolume: 0.6

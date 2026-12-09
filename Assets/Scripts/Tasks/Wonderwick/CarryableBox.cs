@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -5,7 +6,9 @@ using UnityEngine;
 /// Pip carries it above her head until she walks into a DeliveryStall.
 ///
 /// WHILE CARRYING
-///   - Pip can't swing, throw coins or dash (PlayerAbilities.Block), only walk and jump.
+///   - Pip can't swing or throw coins (PlayerAbilities.Block); she can walk, jump and dash.
+///   - Dashing makes her DROP the box: it falls to the ground where she was and can be picked
+///     up again from there.
 ///   - Only one box at a time (Carried is the box in Pip's hands, or null).
 ///
 /// THE BOX GOES BACK TO ITS STARTING SPOT when:
@@ -42,12 +45,27 @@ public class CarryableBox : Interactable
         if (pip == null || !CanInteract)
             return;
 
+        StopFalling();
         Carried = this;
         _range.enabled = false; // Not "in range" of itself while carried.
         transform.SetParent(pip.transform, worldPositionStays: false);
         transform.localPosition = carryOffset;
-        PlayerAbilities.Block(this, Ability.Mallet, Ability.Coins, Ability.Dash);
+        PlayerAbilities.Block(this, Ability.Mallet, Ability.Coins);
+        _carrier = pip;
+        _carrier.DashingChanged += OnCarrierDashing;
         AudioManager.Play(SoundIds.BoxPick);
+    }
+
+    /// <summary>Pip lets go of the box: it falls straight down to the ground and waits there.</summary>
+    public void Drop()
+    {
+        if (!IsCarried)
+            return;
+        LayerMask ground = _carrier != null ? _carrier.GroundLayer : (LayerMask)Physics2D.DefaultRaycastLayers;
+        LetGo();
+        transform.SetParent(_homeParent, worldPositionStays: true);
+        _range.enabled = true;
+        _fall = StartCoroutine(FallToGround(ground));
     }
 
     /// <summary>Called by a DeliveryStall: the box is handed over and disappears.</summary>
@@ -64,6 +82,7 @@ public class CarryableBox : Interactable
     /// <summary>Back to where it started (and visible again).</summary>
     public void ReturnHome()
     {
+        StopFalling();
         Release();
         gameObject.SetActive(true);
         _range.enabled = true;
@@ -74,6 +93,11 @@ public class CarryableBox : Interactable
     private Transform _homeParent;
     private Vector3 _homePosition;
     private Collider2D _range;
+    private PlayerController _carrier;
+    private Coroutine _fall;
+
+    private const float FallGravity = 30f;     // Tiles per second squared.
+    private const float MaxFallDistance = 40f; // Nothing below within this? Then it goes home.
 
     // ------------------------------------------------------------------ Unity lifecycle
 
@@ -130,13 +154,59 @@ public class CarryableBox : Interactable
             Release();
     }
 
-    private void Release()
+    private void OnCarrierDashing(bool dashing)
     {
+        if (dashing && IsCarried)
+            Drop();
+    }
+
+    // Stop carrying (no more blocks, no more dash listening). The box stays where it is.
+    private void LetGo()
+    {
+        if (_carrier != null)
+            _carrier.DashingChanged -= OnCarrierDashing;
+        _carrier = null;
         if (IsCarried)
         {
             Carried = null;
             PlayerAbilities.Unblock(this);
         }
+    }
+
+    private IEnumerator FallToGround(LayerMask ground)
+    {
+        // The box's pivot is its bottom, so it lands when its pivot reaches the floor.
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, MaxFallDistance, ground);
+        if (hit.collider == null)
+        {
+            _fall = null;
+            ReturnHome(); // Dropped over a pit: back to the pile.
+            yield break;
+        }
+
+        float speed = 0f;
+        Vector3 p = transform.position;
+        while (p.y > hit.point.y)
+        {
+            speed += FallGravity * Time.deltaTime;
+            p.y = Mathf.Max(hit.point.y, p.y - speed * Time.deltaTime);
+            transform.position = p;
+            yield return null;
+        }
+        _fall = null;
+        AudioManager.Play(SoundIds.Land);
+    }
+
+    private void StopFalling()
+    {
+        if (_fall != null)
+            StopCoroutine(_fall);
+        _fall = null;
+    }
+
+    private void Release()
+    {
+        LetGo();
         if (transform.parent != _homeParent)
             transform.SetParent(_homeParent, worldPositionStays: true);
         transform.position = _homePosition;

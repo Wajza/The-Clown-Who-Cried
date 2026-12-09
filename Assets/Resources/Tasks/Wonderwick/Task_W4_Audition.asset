@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   id: w4_audition
   title: The Audition
-  description: Director Guffaw is casting for the Laugh Tower show.
+  description: Fanfare the herald is casting for the Laugh Tower show.
   objectives:
   - {fileID: 11400000, guid: 1bb12ca7b268a844aa8eeecdcd394f46, type: 2}
   setFlagWhenComplete: 

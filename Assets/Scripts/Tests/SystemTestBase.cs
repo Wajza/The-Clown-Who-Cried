@@ -154,8 +154,10 @@ public abstract class SystemTestBase : MonoBehaviour
             _failures++;
         string line = (ok ? "PASS  " : "FAIL  ") + label;
         _results.Add(line);
-        if (ok) Debug.Log($"[{LogTag}] {line}");
-        else Debug.LogError($"[{LogTag}] {line}");
+        if (!ok)
+            Debug.LogError($"[{LogTag}] {line}");
+        else if (Application.isBatchMode)
+            Debug.Log($"[{LogTag}] {line}"); // Live progress in the command-line log (shows where a hang happened).
     }
 
     protected void Fail(string reason) => Check(reason, false);
@@ -185,7 +187,7 @@ public abstract class SystemTestBase : MonoBehaviour
 
     // ------------------------------------------------------------------ Shared steps (dialogue tests)
 
-    /// <summary>Height of the floor in the test scenes (Part1Setup.FloorY is editor-only).</summary>
+    /// <summary>Height of the floor in the test scenes.</summary>
     protected const float TestFloorY = -1.5f;
 
     protected static DialogueRunner Runner => DialogueRunner.Instance;
@@ -208,6 +210,14 @@ public abstract class SystemTestBase : MonoBehaviour
         }
         Runner.RequestAdvance();
         yield return null;
+    }
+
+    /// <summary>Press Advance until the conversation (e.g. a storybook scene) is over.</summary>
+    protected IEnumerator FinishDialogue(float seconds = 15f)
+    {
+        float end = Time.realtimeSinceStartup + seconds;
+        while (Runner != null && Runner.IsRunning && Time.realtimeSinceStartup < end)
+            yield return CompleteAndAdvance();
     }
 
     /// <summary>Press Advance until the choices appear (or the conversation ends).</summary>
@@ -242,7 +252,6 @@ public abstract class SystemTestBase : MonoBehaviour
         string path = Path.Combine(Application.dataPath, "..", "Logs", ResultsFileName);
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         File.WriteAllText(path, sb.ToString());
-        Debug.Log($"[{LogTag}] {summary}. Results: {path}");
 
 #if UNITY_EDITOR
         // Only close Unity when it was started from the command line.

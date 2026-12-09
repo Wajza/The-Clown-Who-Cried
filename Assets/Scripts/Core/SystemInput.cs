@@ -7,18 +7,19 @@ using UnityEngine.InputSystem;
 /// PlayerControls, so locking Pip's movement never switches these off.
 ///
 /// Keys (change them by double-clicking the asset):
-///   Interact    F            / gamepad East (B / Circle)   - E is taken by Tear Burst
-///   Advance     Space, Enter, F, left click / gamepad South or East
-///   ChoiceUp    W, Up arrow  / d-pad up, stick up
-///   ChoiceDown  S, Down arrow/ d-pad down, stick down
+///   Interact    F            / gamepad West (X / Square)   - E is taken by Tear Burst
+///   Advance     Space, Enter, F / gamepad South or West
+///   ChoiceUp    W            / d-pad up, stick up
+///   ChoiceDown  S            / d-pad down, stick down
 ///   Pause       Escape       / gamepad Start                 (open/close the pause menu)
 ///   Journal     Tab          / gamepad Select (View)         (open/close the Journal)
 ///   Back        Escape, Backspace / gamepad East            (in menus: go back one screen)
-///   PageLeft    A, Left arrow / LB, d-pad left              (Journal: previous page)
-///   PageRight   D, Right arrow/ RB, d-pad right             (Journal: next page)
+///   PageLeft    A            / LB, d-pad left              (Journal: previous page)
+///   PageRight   D            / RB, d-pad right             (Journal: next page)
 ///
 /// Menu buttons (Resume, sliders...) are moved between and pressed by Unity's EventSystem, which
-/// has its own default keys: arrows/WASD/d-pad/stick to move, Enter/Space/gamepad South to press.
+/// has its own default keys: WASD/d-pad/stick to move, Enter/Space/gamepad South to press
+/// and the mouse to point and click (SingleEventSystem turns off its arrow keys).
 ///
 /// Other scripts read them like this:
 ///   if (SystemInput.WasPressed(SystemInput.Interact)) { ... }
@@ -52,10 +53,7 @@ public class SystemInput : MonoBehaviour
     private void OnEnable()
     {
         if (controls == null)
-        {
-            Debug.LogError("SystemInput: assign the SystemControls Input Actions asset.", this);
             return;
-        }
 
         _map = controls.FindActionMap("Systems", throwIfNotFound: true);
         Interact = _map.FindAction("Interact", true);

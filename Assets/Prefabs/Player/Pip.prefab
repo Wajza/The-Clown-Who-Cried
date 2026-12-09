@@ -1487,7 +1487,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 5212313863364658681, guid: 04aa9a54ba3715e469d245c3116a524b, type: 3}
+    - sprite: {fileID: 21300000, guid: d4e6f8a0b2c44d6e8f0a2b4c6d8e0f13, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -4890,7 +4890,6 @@ GameObject:
   - component: {fileID: 1813378008168815774}
   - component: {fileID: 1352419928774569589}
   - component: {fileID: 5470167192684448091}
-  - component: {fileID: 4509053104558503421}
   - component: {fileID: 7950929151171648072}
   - component: {fileID: 2264119732431807981}
   - component: {fileID: 4757916976253977317}
@@ -5246,21 +5245,6 @@ MonoBehaviour:
   minLandingSpeed: 3
   dashParticles: 8
   dustOnAirDash: 1
---- !u!114 &4509053104558503421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1420371116168578081}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f592d29092bdbf41b9f9ea0106f0cdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerDebugLog
-  logButtons: 1
-  logActions: 1
-  logHits: 1
 --- !u!114 &7950929151171648072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6790,7 +6774,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 5212313863364658681, guid: 04aa9a54ba3715e469d245c3116a524b, type: 3}
+    - sprite: {fileID: 21300000, guid: d4e6f8a0b2c44d6e8f0a2b4c6d8e0f13, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -11626,7 +11610,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 5212313863364658681, guid: 04aa9a54ba3715e469d245c3116a524b, type: 3}
+    - sprite: {fileID: 21300000, guid: d4e6f8a0b2c44d6e8f0a2b4c6d8e0f13, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:

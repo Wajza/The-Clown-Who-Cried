@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -30,6 +31,10 @@ public class DialogueUI : MonoBehaviour
     private GameObject continueArrow;
     [SerializeField, Min(0f), Tooltip("How far (UI pixels) the name and text move right when a portrait is shown.")]
     private float portraitIndent = 62f;
+    [SerializeField, Tooltip("Optional tag behind the speaker's name; hidden when there is no name.")]
+    private GameObject namePlate;
+    [SerializeField, Tooltip("Move the NAME right with the portrait too (off when the name sits on its own Name Plate).")]
+    private bool indentName = true;
 
     [Header("Choices")]
     [SerializeField, Tooltip("Box around the answers (switched on/off).")]
@@ -38,6 +43,13 @@ public class DialogueUI : MonoBehaviour
     private TMP_Text[] choiceTexts;
     [SerializeField] private Color choiceColor = new Color(0.8f, 0.8f, 0.8f);
     [SerializeField] private Color selectedChoiceColor = new Color(1f, 0.85f, 0.3f);
+
+    [Header("Story pictures (see DialogueData.storyPicture)")]
+    [SerializeField, Tooltip("Colour around the picture.")]
+    private Color storyBackdrop = new Color(0.17f, 0.08f, 0.15f, 1f);
+    [SerializeField, Tooltip("Picture size in UI pixels (the screen is 480 x 270). It sits under the text box.")]
+    private Vector2 storyPictureSize = new Vector2(318f, 176f);
+    [SerializeField, Min(0f)] private float storyFadeSeconds = 0.45f;
 
     // ------------------------------------------------------------------ Public API
 
@@ -49,8 +61,15 @@ public class DialogueUI : MonoBehaviour
 
     public string SpeakerName => nameText != null ? nameText.text : "";
 
+    /// <summary>The story picture on screen, or null.</summary>
+    public Sprite StoryPicture => _storyShown && _storyImage != null ? _storyImage.sprite : null;
+
     /// <summary>Number of letters in the current line (not counting rich text tags).</summary>
     public int CharacterCount => bodyText.textInfo.characterCount;
+
+    /// <summary>The letter at 'index' in the current line (rich text tags not counted).</summary>
+    public char CharacterAt(int index) =>
+        index >= 0 && index < bodyText.textInfo.characterCount ? bodyText.textInfo.characterInfo[index].character : ' ';
 
     /// <summary>How many letters are typed so far.</summary>
     public int VisibleCharacters
@@ -65,6 +84,15 @@ public class DialogueUI : MonoBehaviour
 
     private readonly List<string> _answers = new List<string>(); // The answers currently shown.
 
+    // Story picture (made in code the first time it's needed).
+    private RectTransform _storyCard;
+    private CanvasGroup _storyGroup;
+    private Image _storyImage;
+    private bool _storyShown;
+    private Coroutine _storyFade;
+    private bool _panelSaved;
+    private Vector2 _panelAnchorMin, _panelAnchorMax, _panelPivot, _panelPosition;
+
     // ------------------------------------------------------------------ Unity lifecycle
 
     private void Awake() => Hide();
@@ -77,6 +105,111 @@ public class DialogueUI : MonoBehaviour
     {
         panel.SetActive(false);
         HideChoices();
+        SetStoryPicture(null);
+    }
+
+    // ------------------------------------------------------------------ Story pictures
+
+    /// <summary>
+    /// Shows a storybook picture full screen with the text box moved ABOVE it, or (null) puts the
+    /// box back at the bottom. Fades in the first time; changing picture swaps it straight away.
+    /// </summary>
+    public void SetStoryPicture(Sprite picture)
+    {
+        var box = (RectTransform)panel.transform;
+        if (picture == null)
+        {
+            if (!_storyShown)
+                return;
+            _storyShown = false;
+            if (_storyFade != null)
+                StopCoroutine(_storyFade);
+            _storyFade = null;
+            _storyCard.gameObject.SetActive(false);
+            if (_panelSaved)
+            {
+                box.anchorMin = _panelAnchorMin;
+                box.anchorMax = _panelAnchorMax;
+                box.pivot = _panelPivot;
+                box.anchoredPosition = _panelPosition;
+            }
+            return;
+        }
+
+        EnsureStoryCard();
+        _storyImage.sprite = picture;
+        if (_storyShown)
+            return;
+        _storyShown = true;
+
+        // Text box to the top edge.
+        if (!_panelSaved)
+        {
+            _panelAnchorMin = box.anchorMin;
+            _panelAnchorMax = box.anchorMax;
+            _panelPivot = box.pivot;
+            _panelPosition = box.anchoredPosition;
+            _panelSaved = true;
+        }
+        box.anchorMin = new Vector2(_panelAnchorMin.x, 1f);
+        box.anchorMax = new Vector2(_panelAnchorMax.x, 1f);
+        box.pivot = new Vector2(_panelPivot.x, 1f);
+        box.anchoredPosition = new Vector2(_panelPosition.x, -Mathf.Max(6f, _panelPosition.y));
+
+        _storyCard.gameObject.SetActive(true);
+        _storyGroup.alpha = 0f;
+        if (_storyFade != null)
+            StopCoroutine(_storyFade);
+        _storyFade = isActiveAndEnabled ? StartCoroutine(FadeStoryIn()) : null;
+        if (_storyFade == null)
+            _storyGroup.alpha = 1f;
+    }
+
+    private IEnumerator FadeStoryIn()
+    {
+        for (float t = 0f; t < storyFadeSeconds; t += Time.unscaledDeltaTime)
+        {
+            _storyGroup.alpha = t / storyFadeSeconds;
+            yield return null;
+        }
+        _storyGroup.alpha = 1f;
+        _storyFade = null;
+    }
+
+    private void EnsureStoryCard()
+    {
+        if (_storyCard != null)
+            return;
+
+        // Full-screen backdrop, behind the text box and choices.
+        var card = new GameObject("StoryCard", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
+        card.layer = gameObject.layer;
+        _storyCard = (RectTransform)card.transform;
+        _storyCard.SetParent(transform, false);
+        _storyCard.SetAsFirstSibling();
+        _storyCard.anchorMin = Vector2.zero;
+        _storyCard.anchorMax = Vector2.one;
+        _storyCard.offsetMin = _storyCard.offsetMax = Vector2.zero;
+        var backdrop = card.GetComponent<Image>();
+        backdrop.color = storyBackdrop;
+        backdrop.raycastTarget = false;
+        _storyGroup = card.GetComponent<CanvasGroup>();
+        _storyGroup.blocksRaycasts = false;
+        _storyGroup.interactable = false;
+
+        // The picture, under the text box.
+        var pic = new GameObject("Picture", typeof(RectTransform), typeof(Image));
+        pic.layer = gameObject.layer;
+        var rt = (RectTransform)pic.transform;
+        rt.SetParent(_storyCard, false);
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
+        rt.pivot = new Vector2(0.5f, 0f);
+        rt.anchoredPosition = new Vector2(0f, 8f);
+        rt.sizeDelta = storyPictureSize;
+        _storyImage = pic.GetComponent<Image>();
+        _storyImage.preserveAspect = true;
+        _storyImage.raycastTarget = false;
+        card.SetActive(false);
     }
 
     /// <summary>Puts a new line in the box with 0 letters visible. DialogueRunner then types it.</summary>
@@ -93,8 +226,10 @@ public class DialogueUI : MonoBehaviour
 
         // Text starts after the portrait, or at the left edge when there's none.
         var indent = new Vector4(hasPortrait ? portraitIndent : 0f, 0f, 0f, 0f); // (left, top, right, bottom)
-        nameText.margin = indent;
+        nameText.margin = indentName ? indent : Vector4.zero;
         bodyText.margin = indent;
+        if (namePlate != null)
+            namePlate.SetActive(!string.IsNullOrEmpty(nameText.text));
 
         bodyText.text = text;
         bodyText.maxVisibleCharacters = 0;

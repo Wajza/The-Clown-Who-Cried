@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: dd2b1e7827fe9c442921547c3a8d80fa, type: 2}
-    text: 'Auditions for the Laugh Tower show! Hit the beat: five out of eight.'
+    text: 'Hear ye, hear ye! Auditions for the Laugh Tower show! Hit the beat: five out of eight.'
   - speaker: {fileID: 11400000, guid: dd2b1e7827fe9c442921547c3a8d80fa, type: 2}
-    text: Step onto the stage when you're ready.
+    text: 'Step onto the stage when you''re ready.'
   choices: []
   setFlagWhenFinished: 

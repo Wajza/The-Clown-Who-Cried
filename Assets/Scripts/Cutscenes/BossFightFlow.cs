@@ -59,10 +59,7 @@ public class BossFightFlow : MonoBehaviour
             return;
 
         if (Boss == null)
-        {
-            Debug.LogError("BossFightFlow: 'Boss' must be a component that implements IBossFight.", this);
-            return;
-        }
+            return; // 'Boss' must be a component that implements IBossFight.
 
         if (GameManager.Instance.Save.HasFlag(DefeatedFlag))
         {

@@ -72,7 +72,7 @@ public class DialogueSystemTest : SystemTestBase
 
         Check("SystemInput actions ready", SystemInput.Interact != null && SystemInput.Advance != null);
         Check("Interact is bound to F", HasBinding(SystemInput.Interact, "<Keyboard>/f"));
-        Check("Interact is bound to gamepad East", HasBinding(SystemInput.Interact, "<Gamepad>/buttonEast"));
+        Check("Interact is bound to gamepad West (X)", HasBinding(SystemInput.Interact, "<Gamepad>/buttonWest"));
         Check("Advance is bound to Space", HasBinding(SystemInput.Advance, "<Keyboard>/space"));
         Check("Interact is NOT E (Tear Burst)", !HasBinding(SystemInput.Interact, "<Keyboard>/e"));
         Check("DialogueRunner, UI and InteractionInput exist",

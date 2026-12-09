@@ -31,6 +31,9 @@ public class GameManager : MonoBehaviour
     [SerializeField, Tooltip("Spawn point id New Game uses in that scene. Empty = the scene's default spawn point.")]
     private string firstSpawnPointId = "Bed";
 
+    [SerializeField, Tooltip("Storybook scene the title's New Game plays before the first scene (StoryIntro). Empty = none.")]
+    private string introSceneName = "StoryIntro";
+
     [Header("Saving")]
     [SerializeField, Tooltip("Save automatically every time a new scene is entered through SceneLoader.")]
     private bool saveOnSceneEnter = true;
@@ -105,20 +108,24 @@ public class GameManager : MonoBehaviour
 
     /// <summary>
     /// Starts a brand-new game. The old save file is only replaced once the game saves.
+    /// withIntro: play the storybook intro first (the title screen does; tests don't).
     /// Returns false (and changes nothing) if the first scene isn't in the Build Profile scene list.
     /// </summary>
-    public bool NewGame()
+    public bool NewGame(bool withIntro = false)
     {
         if (!Application.CanStreamedLevelBeLoaded(firstSceneName))
-        {
-            Debug.LogError($"GameManager: New Game can't start: scene '{firstSceneName}' is not in the Build Profile scene list.", this);
             return false;
-        }
 
         Save = new SaveData();
-        SceneLoader.Instance.LoadScene(firstSceneName, firstSpawnPointId);
+        if (withIntro && !string.IsNullOrEmpty(introSceneName) && Application.CanStreamedLevelBeLoaded(introSceneName))
+            SceneLoader.Instance.LoadScene(introSceneName);
+        else
+            StartFirstLevel();
         return true;
     }
+
+    /// <summary>Loads the first level (where Pip wakes up). The story intro calls this when it ends.</summary>
+    public void StartFirstLevel() => SceneLoader.Instance.LoadScene(firstSceneName, firstSpawnPointId);
 
     /// <summary>Loads the save file and continues from it. Returns false if there is no usable save.</summary>
     public bool ContinueGame()

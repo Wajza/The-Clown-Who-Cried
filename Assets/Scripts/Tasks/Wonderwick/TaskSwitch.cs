@@ -19,6 +19,9 @@ public class TaskSwitch : Interactable, IDamageable
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private Color offColor = new Color(0.8f, 0.3f, 0.3f);
     [SerializeField] private Color onColor = new Color(0.4f, 0.9f, 0.4f);
+    [SerializeField, Tooltip("Optional art for each state (Art/Deceorations/Switches). If set, the sprite is swapped instead of tinted.")]
+    private Sprite offSprite;
+    [SerializeField] private Sprite onSprite;
 
     public bool IsOn => GameManager.Instance != null && GameManager.Instance.Save.HasFlag(Flag);
 
@@ -39,6 +42,7 @@ public class TaskSwitch : Interactable, IDamageable
             return;
         GameManager.Instance.Save.SetFlag(Flag);
         AudioManager.Play(SoundIds.Switch);
+        Fx.Sparkle(sprite != null ? (Vector2)sprite.bounds.center + Vector2.up * 0.4f : (Vector2)transform.position, new Color(0.55f, 1f, 0.7f));
         ShowState();
         GameEvents.RaiseTaskSignal(signalKey);
     }
@@ -47,7 +51,14 @@ public class TaskSwitch : Interactable, IDamageable
 
     private void ShowState()
     {
-        if (sprite != null)
+        if (sprite == null)
+            return;
+        if (offSprite != null && onSprite != null)
+        {
+            sprite.sprite = IsOn ? onSprite : offSprite;
+            sprite.color = Color.white;
+        }
+        else
             sprite.color = IsOn ? onColor : offColor;
     }
 }

@@ -147,10 +147,13 @@ public class PrologueTest : SystemTestBase
         Check("...and the mallet: Swing works now", ActionEnabled("Swing") && GameManager.Instance.Save.HasFlag("ability_mallet"));
 
         GameObject pogoPot = GameObject.Find("Pot_5_Pogo");
-        GameObject spikes = GameObject.Find("Spikes");
+        // The pit can be made of several spike strips: the pot must float over the nearest one.
+        float nearestSpikes = float.MaxValue;
+        if (pogoPot != null)
+            foreach (GameObject s in GameObject.FindGameObjectsWithTag("Spikes"))
+                nearestSpikes = Mathf.Min(nearestSpikes, Mathf.Abs(pogoPot.transform.position.x - s.transform.position.x));
         Check("Last pot is tagged 'Pogo' and floats above the spikes",
-            pogoPot != null && pogoPot.CompareTag("Pogo") && spikes != null && spikes.CompareTag("Spikes") &&
-            Mathf.Abs(pogoPot.transform.position.x - spikes.transform.position.x) < 0.5f && pogoPot.transform.position.y > 1f);
+            pogoPot != null && pogoPot.CompareTag("Pogo") && nearestSpikes < 1f && pogoPot.transform.position.y > 1f);
         Check("Pots are on the Enemy layer (what coins/mallet hit)", pogoPot.layer == LayerMask.NameToLayer("Enemy"));
 
         Check("Station gate closed before P4 is done", WallUp("TaskGate_Station"));
@@ -229,7 +232,9 @@ public class PrologueTest : SystemTestBase
         GameObject target = GameObject.Find(objectName);
         yield return MovePipTo(target.transform.position.x, FloorY);
         bool started = InteractionInput.Instance.Target == target.GetComponent<Interactable>() && InteractionInput.Instance.TryInteract();
-        Check($"Can use '{objectName}'", started);
+        Interactable aimed = InteractionInput.Instance.Target;
+        Check($"Can use '{objectName}'" + (started ? "" :
+            $" (Pip at {PlayerController.Current.transform.position}, target at {target.transform.position}, aiming at '{(aimed != null ? aimed.name : "nothing")}', has Interactable: {target.GetComponent<Interactable>() != null})"), started);
         if (started)
             yield return FinishConversation();
         yield return null;
@@ -237,13 +242,13 @@ public class PrologueTest : SystemTestBase
 
     private IEnumerator Talk(string npcName) => Use(npcName);
 
-    /// <summary>What my teammate's coins and mallet do on a hit.</summary>
+    /// <summary>What a mallet swing does on a hit (pots only break to the mallet).</summary>
     private static void Hit(string targetName)
     {
         GameObject go = GameObject.Find(targetName);
         if (go == null)
             return;
-        go.GetComponent<BreakableTarget>().TakeDamage(new DamageInfo(1, Vector2.zero, go.transform.position, Pip.gameObject));
+        go.GetComponent<BreakableTarget>().TakeDamage(new DamageInfo(1, Vector2.zero, go.transform.position, Pip.gameObject, DamageType.Mallet));
     }
 
     /// <summary>Is the TaskGate whose name starts with 'gateName' still closed (its wall showing)?</summary>

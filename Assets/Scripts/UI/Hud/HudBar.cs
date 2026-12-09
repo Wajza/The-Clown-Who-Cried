@@ -5,7 +5,7 @@ using UnityEngine.UI;
 /// A simple horizontal bar (an Image set to "Filled") used by the Tear Gauge, Blue Sight meter
 /// and boss health bar. Keeps the HUD scripts short: they just call SetFill(0..1).
 ///
-/// Art: give the Fill Image any sprite (Placeholder_White for now); keep Image Type = Filled,
+/// Art: give the Fill Image any sprite (UI_Bar_Fill in Assets/Art/UI/Theme); keep Image Type = Filled,
 /// Fill Method = Horizontal.
 /// </summary>
 public class HudBar : MonoBehaviour

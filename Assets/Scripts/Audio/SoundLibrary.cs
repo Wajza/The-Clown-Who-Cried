@@ -10,8 +10,8 @@ using UnityEngine;
 ///   Volume            0..1, multiplied by the player's Music/Sound setting
 ///   Pitch Variation   e.g. 0.1 = each play is randomly 10% higher or lower (less repetitive)
 ///
-/// TO USE REAL AUDIO: replace the placeholder files in Assets/Audio/Placeholders keeping their
-/// names, or drag new clips into an entry here. No code changes either way.
+/// TO CHANGE A SOUND: replace its file in Assets/Audio/Sfx or Assets/Audio/Music keeping the
+/// same name, or drag new clips into an entry here. No code changes either way.
 /// </summary>
 [CreateAssetMenu(menuName = "Clown Who Cried/Audio/Sound Library", fileName = "SoundLibrary")]
 public class SoundLibrary : ScriptableObject

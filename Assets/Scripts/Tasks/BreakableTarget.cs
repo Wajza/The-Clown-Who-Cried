@@ -16,9 +16,10 @@ using UnityEngine;
 /// balloon popped before talking to the vendor would be lost for good and the count could
 /// never reach 8.
 ///
-/// COINS ONLY? My teammate's DamageInfo can't tell a coin from a mallet hit yet
-/// (TEAMMATE_TODO #3). TODO: once DamageType.Coin exists, add a "coins only" option here.
-/// For P3 it doesn't matter: Pip only gets the mallet in P4.
+/// Break Effect / Break Sound: the particles and sound when it breaks (balloons pop, pots smash).
+///
+/// Mallet Only: if set, only mallet swings count (P4's pots); coins and other hits are ignored
+/// completely, with no flash and no break.
 ///
 /// Setup: a GameObject with a Collider2D (the part that can be hit), a sprite child, and this
 /// script. For P4's last pot, also give it the "Pogo" tag so the mallet's down-swing bounces.
@@ -37,8 +38,23 @@ public class BreakableTarget : MonoBehaviour, IDamageable
     [SerializeField, Tooltip("Optional: ignore hits until this task is running.")]
     private TaskData onlyWhileTaskActive;
 
+    [SerializeField, Tooltip("Only the mallet can break it (coins and other hits are ignored).")]
+    private bool malletOnly;
+
     [SerializeField, Tooltip("Optional: flashes white when hit.")]
     private SpriteRenderer sprite;
+
+    [Header("When it breaks")]
+    [SerializeField, Tooltip("Particles: Balloon = rubber scraps, Pot = shards and dust.")]
+    private BreakBurst.Style breakEffect = BreakBurst.Style.None;
+
+    [SerializeField, Tooltip("Particles take the sprite's own color. Untick to use Particle Color.")]
+    private bool colorFromSprite = true;
+
+    [SerializeField] private Color particleColor = Color.white;
+
+    [SerializeField, Tooltip("Sound id from SoundIds, e.g. sfx_balloon_pop, sfx_pot_break.")]
+    private string breakSound = SoundIds.Break;
 
     // ------------------------------------------------------------------ Public API
 
@@ -57,6 +73,8 @@ public class BreakableTarget : MonoBehaviour, IDamageable
     {
         if (!isActiveAndEnabled || !AcceptsHits)
             return;
+        if (malletOnly && info.Type != DamageType.Mallet)
+            return;
 
         HitsLeft -= Mathf.Max(1, info.Amount);
         if (HitsLeft > 0)
@@ -68,7 +86,8 @@ public class BreakableTarget : MonoBehaviour, IDamageable
 
         if (GameManager.Instance != null)
             GameManager.Instance.Save.SetFlag(BrokenFlag(saveId));
-        AudioManager.Play(SoundIds.Break);
+        AudioManager.Play(string.IsNullOrEmpty(breakSound) ? SoundIds.Break : breakSound);
+        SpawnBreakEffect();
         Broken?.Invoke(this);
         GameEvents.RaiseTaskSignal(signalKey);
         gameObject.SetActive(false);
@@ -92,6 +111,15 @@ public class BreakableTarget : MonoBehaviour, IDamageable
     {
         if (IsBroken)
             gameObject.SetActive(false);
+    }
+
+    private void SpawnBreakEffect()
+    {
+        if (breakEffect == BreakBurst.Style.None)
+            return;
+        Color color = colorFromSprite ? BreakBurst.AverageColor(sprite, particleColor) : particleColor;
+        Vector3 center = sprite != null ? sprite.bounds.center : transform.position;
+        BreakBurst.Spawn(breakEffect, center, color, sprite);
     }
 
     private static string BrokenFlag(string id) => $"broken_{id}";

@@ -238,7 +238,7 @@ public class PlayerMallet : MonoBehaviour
             IDamageable target = col.GetComponentInParent<IDamageable>();
             if (target != null && _hitThisSwing.Add(target))
             {
-                var info = new DamageInfo(damage, GetKnockback(), col.ClosestPoint(center), gameObject);
+                var info = new DamageInfo(damage, GetKnockback(), col.ClosestPoint(center), gameObject, DamageType.Mallet);
                 target.TakeDamage(info);
                 HitLanded?.Invoke(target, info);
             }

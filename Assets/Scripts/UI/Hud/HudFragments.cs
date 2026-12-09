@@ -6,7 +6,7 @@ using UnityEngine;
 /// Listens to my teammate's PlayerStarFragments.FragmentCollected(id, count). Hidden if Pip has no
 /// PlayerStarFragments.
 ///
-/// Art: the icon is a plain Image (Placeholder_UI_Fragment for now).
+/// Art: the icon is a plain Image (UI_Icon_Fragment in Assets/Art/UI/Theme).
 /// </summary>
 public class HudFragments : PlayerHudElement
 {
@@ -24,7 +24,7 @@ public class HudFragments : PlayerHudElement
 
         _fragments.FragmentCollected += OnFragmentCollected;
         Show();
-        return true;
+        return _fragments.FragmentCount > 0; // Hidden until the first fragment is found.
     }
 
     protected override void Unbind()
@@ -40,9 +40,16 @@ public class HudFragments : PlayerHudElement
         // Fragments loaded from a save don't fire FragmentCollected, so also check the count.
         if (_fragments != null && countText.text != Label(_fragments.FragmentCount))
             Show();
+        if (_fragments != null && ContentVisible != _fragments.FragmentCount > 0)
+            Relink();
     }
 
-    private void OnFragmentCollected(string id, int count) => Show();
+    private void OnFragmentCollected(string id, int count)
+    {
+        Show();
+        if (!ContentVisible)
+            Relink(); // First fragment: show the row.
+    }
 
     private void Show() => countText.text = Label(_fragments.FragmentCount);
 

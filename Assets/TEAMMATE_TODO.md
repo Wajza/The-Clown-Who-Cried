@@ -60,9 +60,7 @@ missing, it uses a TODO plus an event or interface, and it starts working once t
 
 ### Art and audio: Dana
 
-- [ ] Replace the placeholders in section 3 that are still in use. These are wanted next: NPC
-  sprites and 56 x 56 dialogue portraits, a dialogue "continue" arrow, journal page art and the
-  title screen background.
+- [ ] Add the missing art in section 3.
 
 ---
 
@@ -87,24 +85,24 @@ Other people's code depends on these names. **Don't rename them without telling 
 
 ---
 
-## 3. For the artist: placeholders
+## 3. For the artist: art still missing
 
-Placeholders live in `Assets/Art/Placeholders` and `Assets/Audio/Placeholders`. **To replace one,
-overwrite the file and keep the same file name.** Unity keeps its ID, so every use updates without any code changes.
+The `Placeholders` folders are gone. The final audio is in `Assets/Audio/Sfx` and `Assets/Audio/Music`,
+and the UI uses `Assets/Art/UI`. **To replace a file, overwrite it and keep the same file name.**
+Unity keeps its ID, so every use updates without code changes.
 
-| Placeholder | Used for | Notes |
+Still missing (these objects show nothing until they get a sprite):
+
+| What | Where | Notes |
 |---|---|---|
-| `Fonts/Placeholder_PixelFont.ttf` | All UI text (Press Start 2P, OFL, 8 px) | For a new font: make a TMP font asset (Raster, Point filter), set it as the Default Font Asset in Project Settings > TextMesh Pro, and rebuild the GameSystems prefab |
-| `UI/Placeholder_UI_Star.png` | HUD Smile Stars | Tinted full or empty in `HudStars`. A white icon works best |
-| `UI/Placeholder_UI_Shield.png`, `_Coin.png`, `_Fragment.png` | HUD icons | |
-| `UI/Placeholder_UI_Page.png` | Torn journal pages lying in levels | |
-| `UI/Placeholder_UI_Panel.png`, `_Button.png` | Every panel and button | 9-sliced, 2 px border. The button colours are tints |
-| `UI/Placeholder_UI_Bar.png` | Tear Gauge, Blue Sight and boss bars | Image Type = Filled |
-| Title scene `Logo` text | Title logo | Replace with an Image named `Logo` |
-| `Level/Placeholder_Door.png` | The remaining doors (station, task rooms, Laugh Tower) | 16 x 32, pivot at the bottom |
-| `Placeholder_sfx_*`, `_jingle_*`, `_ui_*` `.wav` (38 files) | Every sound effect | Generated chip-tune beeps. For more than one version of a sound, add the clips to its entry in `Resources/Audio/SoundLibrary` (one is picked at random) |
-| `Placeholder_music_*.wav` (8 files) | Title, Tumbleton, train, Wonderwick, audition, boss, boss final phase, credits | Seamless loops. The audition track must stay at **100 BPM**, or the rhythm game's BPM must be changed to match |
-| `Resources/Placeholder_White.png` | Test scenes only | |
+| Dialogue portraits (56 x 56) | Every `Speaker_*` asset in `Assets/Data/Dialogue` | No portrait = the box hides the face |
+| Title logo | Title scene, `Logo` | Still text. Replace with an Image named `Logo` |
+| Doors | Tumbleton, W2, W3, W4 (`Sprite` child of each door) | 16 x 32, pivot at the bottom |
+| Walls and posts | Tumbleton (`Wall` x2, `Post`), Wonderwick Hub (`Wall`) | |
+| Ferris wheel hub and gondola bases | W3 (`Hub`, `Base` x4) | |
+| Journal page pictures | `Resources/JournalPages/*` (`picture`) | Page 2 also still has placeholder text |
+| Mallet swing effect | `MalletSwingVisual` on Pip | A see-through box for now |
+| Jack-in-the-Box, Star Fragment | Their prefabs | Not used in any level yet |
 
 **New Pip frames:** keep her shoes on the same pixel row in every frame, because the per-frame pivots
 sit at the shoes. Otherwise she bobs.
@@ -115,7 +113,7 @@ sit at the shoes. Otherwise she bobs.
 
 - **Web (Unity Play):** build profile `Assets/Settings/Build Profiles/Web.asset`. The live build is linked at the top of this file.
 - **Windows:** Tools > Clown Who Cried > Build > Windows (64-bit) → `Builds/Windows/TheClownWhoCried.exe`
-  (`Builds/` is in .gitignore). Only the title screen and the 10 levels are included.
+  (`Builds/` is in .gitignore). Only the title screen, the story intro and the 10 levels are included.
 - **Mac:** add **Mac Build Support (Mono)** to Unity 6000.5.9f1 in Unity Hub, then Tools > Clown Who Cried > Build > Mac.
 - **Smoke test:** `TheClownWhoCried.exe -batchmode -nographics -smoketest -logFile smoketest.log`.
   The log should end with `SMOKETEST PASS`.

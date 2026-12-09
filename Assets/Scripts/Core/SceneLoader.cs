@@ -49,17 +49,11 @@ public class SceneLoader : MonoBehaviour
     public void LoadScene(string sceneName, string spawnPointId = null)
     {
         if (IsLoading)
-        {
-            Debug.LogWarning($"SceneLoader: already loading a scene, ignored request for '{sceneName}'.", this);
             return;
-        }
 
-        // Catch typos and scenes missing from the Build Profile with a clear message.
+        // Ignore typos and scenes missing from the Build Profile.
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
-        {
-            Debug.LogError($"SceneLoader: scene '{sceneName}' not found. Is it in File > Build Profiles > Scene List?", this);
             return;
-        }
 
         StartCoroutine(LoadRoutine(sceneName, spawnPointId));
     }
@@ -124,11 +118,7 @@ public class SceneLoader : MonoBehaviour
 
         SpawnPoint point = SpawnPoint.Find(spawnPointId);
         if (point == null)
-        {
-            if (!string.IsNullOrEmpty(spawnPointId))
-                Debug.LogWarning($"SceneLoader: no spawn point '{spawnPointId}' in this scene. Using the default one.", this);
             point = SpawnPoint.FindDefault();
-        }
 
         if (point != null)
             player.Teleport(point.Position, 0f); // My teammate's method: moves Pip and stops all motion.

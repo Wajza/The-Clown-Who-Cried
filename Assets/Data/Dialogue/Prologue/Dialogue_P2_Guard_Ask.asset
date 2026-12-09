@@ -14,12 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: bd7a17e8574df2347a003396da4a7477, type: 2}
-    text: Halt, little clown! Honk Street is full of bumper cars today.
+    text: 'Halt, little clown! Off to the clinic with that... drip on your face?'
   - speaker: {fileID: 11400000, guid: bd7a17e8574df2347a003396da4a7477, type: 2}
-    text: Make it to the other side without a bump and I'll call you the bravest
-      clown in town!
+    text: 'Honk Street is full of bumper cars today. Make it across without a bump and I''ll call you the bravest clown in town!'
   - speaker: {fileID: 11400000, guid: bd7a17e8574df2347a003396da4a7477, type: 2}
-    text: 'Here''s a trick every brave clown knows: DASH! A quick zip, and those
-      cars won''t touch you.'
+    text: 'Here''s a trick every brave clown knows: DASH! A quick zip, and those cars won''t touch you.'
   choices: []
   setFlagWhenFinished: 

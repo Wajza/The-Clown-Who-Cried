@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
-    text: Mmm... morning already? Something feels... wrong with me.
+    text: 'Mmm... morning already? Something feels... wrong with me.'
+  - speaker: {fileID: 0}
+    text: '(Something cold and wet sits on Pip''s cheek. She hasn''t noticed it... yet.)'
   choices: []
   setFlagWhenFinished: 
+  storyPicture: {fileID: 21300000, guid: f2fe07d0a58a4d69b871eacd953244b1, type: 3}

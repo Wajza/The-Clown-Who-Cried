@@ -11,11 +11,11 @@ using UnityEngine.InputSystem.LowLevel;
 ///      the whole level, and it follows Pip.
 ///   3. Spikes: landing on them costs a star and puts Pip back on safe ground.
 ///   4. Dying inside the pots area: Pip respawns at a checkpoint and the camera follows her.
-///   5. The prologue checkpoints, the Console log (PlayerDebugLog) and the Controls menu screen.
+///   5. The prologue checkpoints and the Controls menu screen (with its Tips page).
 ///   6. Pip keeps her stars and Tear Gauge through a door (PlayerCarryOver); one AudioListener.
 ///
-/// Run: Tools > Clown Who Cried > Combat > Run Test (or CombatSetup.RunTestsFromCommandLine in
-/// batch mode). Results: Logs/CombatTestResults.txt.
+/// Run: open Assets/Scenes/Tests/CombatTest and press Play (or Tools > Clown Who Cried > Tests).
+/// Results: Logs/CombatTestResults.txt.
 /// </summary>
 public class CombatTest : SystemTestBase
 {
@@ -30,13 +30,11 @@ public class CombatTest : SystemTestBase
     private void OnEnable()
     {
         GameEvents.SceneLoaded += OnSceneLoaded;
-        Application.logMessageReceived += OnAnyLog;
     }
 
     private void OnDisable()
     {
         GameEvents.SceneLoaded -= OnSceneLoaded;
-        Application.logMessageReceived -= OnAnyLog;
     }
     private void OnSceneLoaded(string scene, string spawn) => _sceneLoaded = scene;
 
@@ -55,9 +53,11 @@ public class CombatTest : SystemTestBase
         Check("Pip is the real prefab (has the mallet)", Pip != null && Pip.GetComponent<PlayerMallet>() != null);
 
         // The animation art (800px frames) must show at Pip's real size, standing on the floor.
+        // The bounds are the whole frame, empty margin included, so they're taller than the
+        // 1.5-tile collider; anything from ~1x to 2x the collider is the right scale.
         yield return new WaitForSeconds(0.3f);
         Bounds art = Pip.GetComponentInChildren<SpriteRenderer>().bounds;
-        Check($"Pip's sprite is about her collider's size ({art.size.x:F2} x {art.size.y:F2} tiles)", art.size.y > 1.1f && art.size.y < 2.3f);
+        Check($"Pip's sprite is about her collider's size ({art.size.x:F2} x {art.size.y:F2} tiles)", art.size.y > 1.1f && art.size.y < 3.0f);
         Check($"...and her feet are on the floor (sprite bottom {art.min.y - Pip.transform.position.y:F2} from her feet)",
             Mathf.Abs(art.min.y - Pip.transform.position.y) < 0.35f);
 
@@ -132,7 +132,7 @@ public class CombatTest : SystemTestBase
 
     private IEnumerator Mallet()
     {
-        // Before the mallet is earned, K is ignored, and the Console log says why.
+        // Before the mallet is earned, K is ignored.
         yield return MovePipTo(96f, FloorY);
         Check("Swing is off before the mallet is earned", !ActionEnabled("Swing"));
         Check("Throw and Dash are off too before the prologue teaches them", !ActionEnabled("Throw") && !ActionEnabled("Dash"));
@@ -140,9 +140,10 @@ public class CombatTest : SystemTestBase
         foreach (AudioListener l in FindObjectsByType<AudioListener>(FindObjectsInactive.Exclude))
             if (l.enabled) listeners++;
         Check($"The level has exactly one active AudioListener ({listeners})", listeners == 1);
-        _logs.Clear();
+        int swingsBefore = 0;
+        Pip.GetComponent<PlayerMallet>().SwingStarted += _ => swingsBefore++;
         yield return Hold(Key.K, 0.1f);
-        Check("The log explains an ignored Swing press", LogContains("Pressed Swing", "IGNORED", "Old Tumbles"));
+        Check("K does nothing before the mallet is earned", swingsBefore == 0);
 
         PlayerAbilities.Unlock(Ability.Mallet); // What starting P4 does.
         yield return null;                      // PlayerAbilities applies in LateUpdate.
@@ -165,15 +166,12 @@ public class CombatTest : SystemTestBase
         yield return new WaitForFixedUpdate();
 
         Check("Swing action is on after the mallet is unlocked", ActionEnabled("Swing"));
-        _logs.Clear();
         Animator animator = Pip.GetComponentInChildren<Animator>();
         yield return Hold(Key.K, 0.1f);
         Check("Swinging plays the Mallet animation", animator != null && animator.GetCurrentAnimatorStateInfo(0).IsName("Pip_Mallet"));
         yield return new WaitForSeconds(0.3f); // Wind-up + active frames.
         Check($"Pressing K swings the mallet (swings: {swings})", swings == 1);
         Check($"The swing hits the target in front of Pip (hits: {hits})", hits == 1);
-        Check("The log shows the K press, the swing and the hit",
-            LogContains("Pressed Swing: K") && LogContains("Mallet swing") && LogContains("Mallet hit CombatTest_Dummy"));
         yield return new WaitForSeconds(0.2f);
         Check("...and Pip is back to Idle when the swing is over", animator != null && animator.GetCurrentAnimatorStateInfo(0).IsName("Pip_Idle"));
         Object.Destroy(dummy);
@@ -268,8 +266,17 @@ public class CombatTest : SystemTestBase
         yield return null;
         string text = menu.Controls != null ? menu.Controls.Text : "";
         Check("Pause > Controls opens the Controls screen", menu.Current == MenuController.Screen.Controls);
-        Check("It lists the mallet: K / Right click / X", text.Contains("Mallet swing") && text.Contains("K / Right click") && text.Contains("X"));
-        Check("It lists movement and the gamepad", text.Contains("WASD / Arrows") && text.Contains("Left stick"));
+        Check("It lists the mallet: K / RB", text.Contains("Mallet swing") && text.Contains(">K<") && text.Contains(">RB<"));
+        Check("It lists movement and the gamepad", text.Contains("WASD") && !text.Contains("Arrows") && text.Contains("Left stick"));
+        Check("No tips mixed into the controls list", !text.Contains("EARNING ABILITIES"));
+        Check("There is a Tips button", menu.Controls != null && menu.Controls.TipsButton != null);
+        menu.Controls.TipsButton?.onClick.Invoke();
+        yield return null;
+        Check("Tips button opens the tips page", menu.Controls.ShowingTips && menu.Controls.Text.Contains("EARNING ABILITIES"));
+        menu.Back();
+        yield return null;
+        Check("Back on the tips page returns to the controls list",
+            menu.Current == MenuController.Screen.Controls && !menu.Controls.ShowingTips && menu.Controls.Text.Contains("Mallet swing"));
         menu.Back();
         yield return null;
         Check("Back returns to the pause menu", menu.Current == MenuController.Screen.Pause);
@@ -327,23 +334,6 @@ public class CombatTest : SystemTestBase
     }
 
     // ------------------------------------------------------------------ Helpers
-
-    private readonly System.Collections.Generic.List<string> _logs = new System.Collections.Generic.List<string>();
-
-    private void OnAnyLog(string message, string stack, LogType type) => _logs.Add(message);
-
-    private bool LogContains(params string[] parts)
-    {
-        foreach (string line in _logs)
-        {
-            bool all = true;
-            foreach (string part in parts)
-                all &= line.Contains(part);
-            if (all)
-                return true;
-        }
-        return false;
-    }
 
     /// <summary>Holds a key on the virtual keyboard for 'seconds', then releases it.</summary>
     private IEnumerator Hold(Key key, float seconds)

@@ -31,7 +31,19 @@ public class WorldSounds : MonoBehaviour
         GameEvents.CheckpointReached -= OnCheckpoint;
     }
 
-    private static void OnPickup(global::Pickup pickup) => AudioManager.Play(SoundIds.Pickup);
+    // Each pickup has its own sound. The Balloon Shield and Star Fragments already play theirs
+    // from PlayerSounds (shield on / fragment collected), so they don't get a second one here.
+    private static void OnPickup(global::Pickup pickup)
+    {
+        switch (pickup)
+        {
+            case CottonCandy _: AudioManager.Play(SoundIds.CottonCandy); break;
+            case ConfettiPopper _: AudioManager.Play(SoundIds.Popper); break;
+            case BalloonShield _:
+            case StarFragment _: break;
+            default: AudioManager.Play(SoundIds.Pickup); break;
+        }
+    }
     private static void OnBomb(Vector2 position) => AudioManager.Play(SoundIds.Bomb);
     private static void OnCannon(RubberChickenCannon cannon) => AudioManager.Play(SoundIds.Cannon);
     private static void OnCheckpoint(string id) => AudioManager.Play(SoundIds.Checkpoint);

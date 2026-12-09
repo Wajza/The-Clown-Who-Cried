@@ -14,21 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
-    text: Ah, Pip! Old Tumbles told me about your... leak. Hop up on the table.
+    text: 'Ah, Pip! Come in, come in. Old Tumbles told me about your... leak. Hop up on the table.'
   - speaker: {fileID: 0}
-    text: (The doctor peers at the tear through an enormous magnifying glass.)
+    text: '(The doctor peers at the tear through an enormous magnifying glass. The glass shakes a little.)'
   - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
-    text: Hmm. Salty. Warm. Completely real.
+    text: 'Salty. Warm. And it won''t wipe away... Oh dear. Oh dear, oh dear.'
   - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
-    text: Is it bad? Clowns in Tumbleton don't cry.
+    text: 'Is it bad? Clowns in Tumbleton don''t cry.'
   - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
-    text: Crying isn't an illness, Pip. It's a feeling finding its way out.
-  - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
-    text: And when a lot of feelings come out all at once... they can be very powerful.
+    text: 'I''ve never seen one myself. But I found this. The only copy in all of Tumbleton.'
   - speaker: {fileID: 0}
-    text: (Something warm gathers behind Pip's eyes. TEAR BURST learned! When the
-      Tear Gauge is full, press Tear Burst.)
+    text: '(The doctor blows the dust off a fat old book: A Book of Strange Ailments.)'
   - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
-    text: Now go and catch that train. Wonderwick is waiting.
+    text: 'There''s a chapter on drops like yours. Four pages. Let me read you page one.'
+  - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
+    text: '"This ailment is not contagious..." Well, that''s good news! "...but it is deadly."'
+  - speaker: {fileID: 11400000, guid: 1082da33e546bda4997571ad75b67f86, type: 2}
+    text: 'D-deadly?!'
+  - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
+    text: 'Now, now! Pages two, three and four have been torn out. We haven''t read the rest yet.'
+  - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
+    text: 'Rumour says the missing pages are hidden in the three other cities. Wonderwick is the first stop.'
+  - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
+    text: 'There is a word for what you''re feeling, Pip. I just... can''t seem to say it. Perhaps the pages will.'
+  - speaker: {fileID: 0}
+    text: '(The doctor gives Pip a Circus Train ticket and a journal. Page 1 is copied inside.)'
+  - speaker: {fileID: 0}
+    text: '(Something warm gathers behind Pip''s eyes. TEAR BURST learned! When the Tear Gauge is full, press Tear Burst.)'
+  - speaker: {fileID: 11400000, guid: 18bc10a8a07962546b8e7fb2f251bb55, type: 2}
+    text: 'Whatever your tear is, it is strong. Now go and catch that train. Wonderwick is waiting.'
   choices: []
   setFlagWhenFinished: 

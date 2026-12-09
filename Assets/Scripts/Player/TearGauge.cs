@@ -151,6 +151,7 @@ public class TearGauge : MonoBehaviour
         Value = 0;
         GaugeChanged?.Invoke(Value, maxValue);
         TearBurstReleased?.Invoke(center, burstRadius);
+        TearBurstVfx.Play(center, burstRadius); // Flash, shockwave ring and teardrops.
     }
 
     private bool IsBoss(Collider2D col, IDamageable damageable)

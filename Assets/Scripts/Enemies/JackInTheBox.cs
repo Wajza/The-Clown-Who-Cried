@@ -47,6 +47,9 @@ public class JackInTheBox : EnemyBase
     protected override bool CanBeHit => !IsHidden;
     protected override bool ContactDamageActive => !IsHidden;
 
+    protected override string DefaultWarnSound => SoundIds.JackRattle;
+    protected override string DefaultAttackSound => SoundIds.JackSpring;
+
     protected override IEnumerator Behaviour()
     {
         SetHidden(true);
@@ -62,6 +65,9 @@ public class JackInTheBox : EnemyBase
 
             // Spring up and hit upward for a short time.
             SetHidden(false);
+            PlayAttackSound();
+            Fx.Dust(Feet, 6, 0.8f);
+            Fx.Sparkle((Vector2)transform.position + hitOffset, new Color(1f, 0.85f, 0.4f), 6);
             float hitEnds = Time.time + hitActiveTime;
             while (Time.time < hitEnds)
             {

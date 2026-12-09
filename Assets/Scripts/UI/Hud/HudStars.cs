@@ -8,7 +8,7 @@ using UnityEngine.UI;
 ///
 /// Listens to my teammate's PlayerHealth: StarsChanged(current, max) and ShieldChanged(bool).
 ///
-/// Art: the icons use the "Star Template" Image's sprite (Placeholder_UI_Star for now). Swap the
+/// Art: the icons use the "Star Template" Image's sprite (UI_Icon_SmileStar in Assets/Art/UI/Theme). Swap the
 /// sprite on the template (or replace the PNG) and every star changes. Full/empty are tints.
 /// </summary>
 public class HudStars : PlayerHudElement

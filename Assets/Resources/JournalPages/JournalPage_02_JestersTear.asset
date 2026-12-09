@@ -14,8 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JournalPageData
   id: page_2
   order: 2
-  title: The Jester's Tear
-  text: 'Even the Grand Jester can cry. Maybe a tear isn''t something to fix... maybe
-    it''s something to understand. (Placeholder text: write the real page here.)'
+  title: 'Page 2: The Jester''s Tear'
+  text: 'The tear comes when we lose something we loved.
+
+    It is not a curse. It is how a heart remembers.
+
+    Long ago the jesters made a promise with the other guilds: the Vow of Joy. Laugh, and never stop laughing, so the tear can never find you.
+
+    (Pages 3 and 4 are still missing.)'
   picture: {fileID: 0}
   testOnly: 0

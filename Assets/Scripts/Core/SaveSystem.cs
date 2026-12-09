@@ -43,9 +43,8 @@ public static class SaveSystem
             File.Move(tempPath, SavePath);
             return true;
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Debug.LogError($"SaveSystem: could not write the save file.\n{e}");
             return false;
         }
     }
@@ -61,10 +60,9 @@ public static class SaveSystem
             string json = File.ReadAllText(SavePath);
             return JsonUtility.FromJson<SaveData>(json);
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Debug.LogError($"SaveSystem: could not read the save file (it may be damaged).\n{e}");
-            return null;
+            return null; // Damaged save file.
         }
     }
 
@@ -76,9 +74,9 @@ public static class SaveSystem
             if (File.Exists(SavePath))
                 File.Delete(SavePath);
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Debug.LogError($"SaveSystem: could not delete the save file.\n{e}");
+            // Couldn't delete it; nothing else to do.
         }
     }
 }

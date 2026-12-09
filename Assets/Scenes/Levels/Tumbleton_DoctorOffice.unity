@@ -378,6 +378,7 @@ GameObject:
   - component: {fileID: 473218051}
   - component: {fileID: 473218053}
   - component: {fileID: 473218052}
+  - component: {fileID: 9100000024}
   m_Layer: 0
   m_Name: NPC_DrMellow
   m_TagString: Untagged
@@ -492,7 +493,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c99b0ad84a6a7f42b5768032d71ce55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelInfo
-  displayName: Dr. Mellow's Office
+  displayName: Dr. Pennywhistle's Office
   city: 0
   musicId: music_tumbleton
   showNameCard: 1
@@ -3526,6 +3527,35 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 945bfc22ab103c94d98dee555418bc81, type: 3}
+--- !u!114 &9100000024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473218050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf6334796b4440c2988eecd2bb4d3516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlHint
+  title: 'Tear Burst'
+  tip: 'Use it when the Tear Gauge is full.'
+  actionMap: Player
+  actionName: TearBurst
+  needsAbility: 1
+  ability: 5
+  hideWhenFlag: 
+  hideWhenTaskDone: {fileID: 11400000, guid: 381efe8bea638d4489cda4a1676f1438, type: 2}
+  stayUntilLeaving: 1
+  showDistance: 8
+  side: 1
+  offset: {x: 0, y: 0}
+  worldScale: 0.022
+  panelSprite: {fileID: 21300000, guid: 585ac66291df4d06a6dcb34ed251f000, type: 3}
+  keycapSprite: {fileID: 21300000, guid: dd812a5e24374a13b6dfc27688d0ce18, type: 3}
+  titleFont: {fileID: 11400000, guid: 2f934936d8257a844b1399e13c18da3e, type: 2}
+  bodyFont: {fileID: 11400000, guid: 5b1b3c04aac5c3c4fa06811f76d72efa, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
