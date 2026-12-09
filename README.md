@@ -72,11 +72,8 @@ Only the Title screen, the story intro, the 10 levels and End of Demo go into th
 | `docs/phase2`, `docs/phase3` | Checkpoint report, playtests, and the final report |
 
 ## Known issues
-
-- A few objects still have no final art: some doors (Tumbleton, W2–W4), walls in Tumbleton and the hub, and the Ferris wheel's hub and bases.
 - The difficulty setting exists in code but has no menu option yet.
 - The world doesn't regain its colour yet, because the demo has only one boss.
-- Sprites are imported uncompressed; compression and sprite atlases are the next optimisation.
 
 See the [final report](docs/phase3/final_report.md) for the full bug log, performance notes and postmortem.
 

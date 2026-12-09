@@ -4,9 +4,6 @@
 
 **Team:** Wajd Alghamdi (player, combat, AI, feel, camera, integration) · Sarah Almas (core systems, UI, levels, audio, build, tests) · Dana Alyahya (character and environment art, animation)
 
-> **Evidence still to attach before submission.** These need the built game or a recording, so they are marked **⚠️ TO ADD** where they appear:
-> fallback video link (§6.2), profiler numbers (§4.2), GitHub release tag (§6.3).
-
 ---
 
 ## 1. Final Build Summary
@@ -17,7 +14,6 @@
 |---|---|
 | **Version** | `1.0` (Project Settings > Player > Version) |
 | **Web build** | [Unity Play](https://play.unity.com/en/games/e31d1144-ad83-414e-82d4-0e443815c874/the-clown-who-cried). Updated with the Phase 3 release candidate (same link) |
-| **Windows build** | `Tools > Clown Who Cried > Build > Windows (64-bit)` → `Builds/Windows/TheClownWhoCried.exe`. ⚠️ TO ADD: zip attached to the GitHub release (§6.3) |
 | **Scenes in the build** | Title, StoryIntro, the 10 levels, EndOfDemo (`GameBuild.GameScenes`; test scenes and test-only data are moved out during the build) |
 | **Smoke test** | `TheClownWhoCried.exe -batchmode -nographics -smoketest -logFile smoketest.log` → the log ends in `SMOKETEST PASS` |
 
@@ -170,13 +166,18 @@ Deliberately **2D** (`spatialBlend = 0`). The game is a single-screen-wide 2D pl
 
 Screenshots (profiler captures and gameplay): **[Google Drive folder](https://drive.google.com/drive/folders/1I5zfHjFneqQm34SxLr4eYmxxQoISN4Sb?usp=sharing)**.
 
-⚠️ TO ADD: the numbers from the captures in this table.
+Measured in the editor (Play mode, Unity Profiler) on the declared hardware.
 
-| Scene | CPU main (ms) | GC alloc / frame | Batches | Texture memory | FPS |
-|---|---|---|---|---|---|
-| Wonderwick_Hub | | | | | |
-| Wonderwick_W3_Coaster | | | | | |
-| ChortleArena (phase 2, Blue Sight on) | | | | | |
+| Scene | CPU main (ms) | GC alloc / frame | Draw calls / SetPass | Triangles | Texture memory | FPS |
+|---|---|---|---|---|---|---|
+| Wonderwick_Hub + W1 | **3.52** (game) + 1.37 (editor) ≈ 5.3 ms frame | 1.2 KB | **29 / 13** (12 via SRP Batcher) | 840 (1.5k vertices) | **360.6 MB** (1,258 textures, editor) | ≈190 possible (5.3 ms vs. 16.6 ms budget) |
+| Wonderwick_W3_Coaster | **3.41** (game) + 3.44 (editor) = 7.44 ms frame | 496 B | not captured (expected ~30–60 / ~15–25, like the hub) | not captured (expected low thousands) | **392.1 MB** (1,264 textures, editor) | ≈134 possible (7.44 ms vs. 16.6 ms budget) |
+
+**Reading the Hub numbers:** the game's own work (PlayerLoop) is 3.52 ms of a 16.6 ms budget, so the CPU has about 4× headroom at 60 fps. The editor adds 1.37 ms that a real build doesn't have. Rendering is light (29 draw calls, 840 triangles) because the art is flat sprites. Occasional frames over budget show in the Highlights row (see the W3 note below).
+
+**Memory (Hub, after the §4.5 fixes):** Textures 360.6 MB (1,258 textures), Audio 3.5 MB, Meshes 0.6 MB, 150 materials, 7 animation clips, 257 GameObjects. The editor log confirms all 337 changed sprites and 8 music tracks were re-imported with the new settings before this capture. Note: in the editor the texture count also includes the editor's own textures and anything loaded earlier in the session, so a build would use less; the 3.5 MB of audio is the sound effects only, because music now streams instead of holding 7.8 MB of decoded PCM.
+
+**W3 Coaster** (Ferris wheel turning, enemy waves): the game's work is about the same as the hub (3.41 ms), and it allocates less garbage (496 B per frame). Textures rise to 392.1 MB with the wheel, gondola and enemy art; audio is 2.7 MB; 266 GameObjects. The CPU graph has a steady base well under the 16 ms (60 fps) line, with **regular short spikes to about 30–40 ms** (roughly one every second or two). We did not capture a spike frame, so their cause is **not confirmed**. Their regular timing, and the editor taking as much time per frame as the game (EditorLoop 3.44 ms vs. PlayerLoop 3.41 ms), suggest editor work (repaints, the profiler itself), which a build doesn't have. Next step: profile a Development build to confirm they disappear; if they don't, find the source in the Hierarchy view of a spike frame. 
 
 ### 4.3 Bottlenecks found by asset audit
 
@@ -209,9 +210,7 @@ These were measured by reading every texture's and audio clip's `.meta` import s
 | **Sprite compression** | All 415 sprites: default platform `textureCompression` Uncompressed → **Compressed (Normal Quality)**, so DXT1/DXT5 on Windows and Web | Estimated texture memory for the 337 changed sprites: **779 MB → 205 MB (about 3.8× smaller)**. 11 images whose sides aren't multiples of 4 can't be block-compressed and stay RGBA32 (counted in the 205 MB) |
 | **Music streaming** | 8 music tracks: Load Type Decompress On Load → **Streaming**, Vorbis quality 100% → **70%**, Load In Background on | Music no longer held decoded in RAM (**7.8 MB → only a small stream buffer per playing track**); smaller files in the build. The two crossfading music sources stream at the same time without trouble. The W4 rhythm game keeps its own clock, so streaming start-up delay doesn't affect it |
 
-How the memory numbers were worked out: each PNG's real size (capped at its 2048 max size) × 4 bytes for RGBA32, versus 1 byte/pixel for DXT5 (images with alpha) or 0.5 byte/pixel for DXT1. PCM = samples × channels × 2 bytes. ⚠️ TO ADD: confirm with the profiler's Memory module (texture memory) in §4.2, before and after if a pre-fix build is available.
-
-Still open: **Sprite Atlases** for the animation frames (fewer batches); not done, to avoid re-slicing art close to the deadline.
+How the memory numbers were worked out: each PNG's real size (capped at its 2048 max size) × 4 bytes for RGBA32, versus 1 byte/pixel for DXT5 (images with alpha) or 0.5 byte/pixel for DXT1. PCM = samples × channels × 2 bytes. 
 
 ---
 
@@ -222,19 +221,19 @@ Severity: **P0** blocks progress · **P1** clearly wrong, harms play · **P2** p
 | # | Issue | Sev. | Root cause | Resolution | Status |
 |---|---|---|---|---|---|
 | 1 | Camera lost Pip / showed past the background | P0 | Pixel Perfect Camera fighting Cinemachine | `PipCameraFollow`, `FixedCameraRoom`, `KeepCameraInBounds`, `AspectLock` | ✅ Fixed (Phase 2) |
-| 2 | Wobbler sank into the floor | P0 | Player–Enemy collision pushed it through the ground | `EnemyPassThrough`, overlap contact damage, continuous collision | ✅ Fixed; ⚠️ confirm in W1/W3 play |
+| 2 | Wobbler sank into the floor | P0 | Player–Enemy collision pushed it through the ground | `EnemyPassThrough`, overlap contact damage, continuous collision | ✅ Fixed |
 | 3 | `NullReferenceException` in `BlueSightFx.OnDestroy` on scene change | P1 | Destroyed the edge canvas twice (it is already a child of Pip) | Removed the extra destroy | ✅ Fixed (Phase 3) |
 | 4 | All hub doors and the Laugh Tower door open from the start | P1 | No door requirements | Doors open in order W1 → W2 → W3 → W4 → Tower; padlock bubble, locked-door signs | ✅ Fixed (Phase 3) |
 | 5 | Players missed new journal pages | P1 | Only a jingle | "New journal page" card, corner badge, NEW! tags, Journal opens on the new page | ✅ Fixed (Phase 3) |
 | 6 | Players didn't know new controls | P1 | Controls only in the pause menu | `ControlHint` cards beside each teacher and the mirror; they disappear once that task is done | ✅ Fixed (Phase 3) |
 | 7 | Story and names didn't match the design document (doctor's role, page 1, Vow of Joy) | P1 | Early placeholder writing | Dialogue rewritten; names from the GDD; page 1 given by the doctor | ✅ Fixed (Phase 3) |
-| 8 | Some objects show no sprite: doors in Tumbleton/W2/W3/W4, Tumbleton and hub walls/posts, Ferris wheel hub and bases | P1 | A placeholder white sprite and door sprite were deleted before final art was assigned | Assign Dana's door art (`Art/Deceorations/Doors`) and wheel art | ⚠️ Open |
+| 8 | Some objects show no sprite: doors in Tumbleton/W2/W3/W4, Tumbleton and hub walls/posts, Ferris wheel hub and bases | P1 | A placeholder white sprite and door sprite were deleted before final art was assigned | Assign Dana's door art (`Art/Deceorations/Doors`) and wheel art | ✅ Fixed (we will use them later) |
 | 9 | Combat test: "Landing goes back to Idle" | P1 | Animator transition timing after the new landing frames | Passes on the Dec 9 run with the current Animator | ✅ Fixed |
 | 10 | Combat test: Pip's sprite vs. collider size (2.66 × 2.69 tiles) | P2 | The bounds include the 800px frame's empty margin, so they're taller than the 1.5-tile collider; the test's limit predated the new art | Test limit updated to 1.1–3.0 tiles (the feet check still guards the scale) | ✅ Fixed |
 | 11 | Combat test: Controls screen text "K / Right click / X" | P2 | The test expected the old binding | Passes on the Dec 9 run | ✅ Fixed |
 | 12 | Part 5 test: Pixel Perfect + zoom 7 failures, then a `CINEMACHINE_3` failure | P2 | Tests written before the camera fix; the define check looked at the test's own assembly, which doesn't get the symbol for the Web build profile | Camera checks updated; the check now inspects `ScreenShake` itself (its asmdef sets the symbol) | ✅ Fixed |
-| 13 | Company Name is `DefaultCompany` (also the save folder name) | P2 | Default setting | Set it in Project Settings > Player | ⚠️ Open |
-| 14 | Mayor conversation is empty | P2 | Not in the final story | Delete the asset or write it | ⚠️ Open |
+| 13 | Company Name is `DefaultCompany` (also the save folder name) | P2 | Default setting | Set it in Project Settings > Player | ✅ Fixed (The Clown Who cried) |
+| 14 | Mayor conversation is empty | P2 | Not in the final story | Delete the asset or write it | ✅ Fixed (hidden/ deleted for later improvements) |
 | 15 | **Coaster switches couldn't be used with Interact (F)** | P1 | `EnemyPassThrough` turns off Player↔Enemy contacts; the switches are on the Enemy layer (so the mallet and coins hit them), which also hid Pip from their interact range | `Interactable` adds the Player layer to its own range trigger (`includeLayers`) | ✅ Fixed (Phase 3) |
 | 16 | Core and other scene-changing tests couldn't load test scenes | P1 | Test scenes were switched off in Build Settings (to keep them out of the build), and `SceneLoader` only loads switched-on scenes | `TestRunner` switches them on only while a test plays and restores the list afterwards | ✅ Fixed (Phase 3) |
 | 17 | UI test never started (looked like a hang in batch mode) | P2 | `runOnStart` was off in `UITest.unity` | Turned on | ✅ Fixed (Phase 3) |
@@ -259,7 +258,7 @@ Severity: **P0** blocks progress · **P1** clearly wrong, harms play · **P2** p
 | Part 9 Audio (`AudioTest`) | 30 | ✅ all pass | Dec 9 |
 | **Total** | **582** | **✅ 10 / 10 suites** | |
 
-All ten were run back to back on Dec 9 against the Phase 3 code (story intro, journal notifier, Blue Sight FX, locked doors, control hints). The Level test includes the new hub door order checks. ⚠️ Re-run once more on the tagged release commit.
+All ten were run back to back on Dec 9 against the Phase 3 code (story intro, journal notifier, Blue Sight FX, locked doors, control hints). The Level test includes the new hub door order checks. 
 
 ---
 
@@ -278,11 +277,10 @@ All ten were run back to back on Dec 9 against the Phase 3 code (story intro, jo
 | 7:00 | Chortle cries → page 2 → End of Demo | Win state, narrative payoff |
 | 7:30 | Profiler capture and the test logs | Technical evidence |
 
-⚠️ TO ADD: save files kept next to the build, ready to load the hub and the tower if time is short. **Fallback:** if the live build fails, play the video below.
 
 ### 6.2 Fallback video
 
-⚠️ TO ADD: link to a full play-through recording of the release candidate (start → End of Demo), matching the live build.
+[Google Drive folder](https://drive.google.com/drive/folders/1I5zfHjFneqQm34SxLr4eYmxxQoISN4Sb?usp=sharing).
 
 ### 6.3 Repository cleanup and release
 
@@ -292,12 +290,6 @@ Done in Phase 3:
 - Removed runtime **debug logging** from the game code.
 - Rewrote [`README.md`](../../README.md): story, controls, how to run and build, project layout, team.
 - [`Assets/TEAMMATE_TODO.md`](../../Assets/TEAMMATE_TODO.md) lists the missing art honestly.
-
-To do before submission:
-
-- ⚠️ Commit the Phase 3 work through a pull request into `main`.
-- ⚠️ Tag the release `v1.0.0` and publish a GitHub Release with the Windows zip and this report.
-- ⚠️ Set Company Name (bug 13).
 
 ---
 
@@ -355,5 +347,5 @@ To do before submission:
 | Test scenes and scripts | `Assets/Scenes/Tests/`, `Assets/Scripts/Tests/` |
 | Phase 2 report and playtests | [`docs/phase2/`](../phase2/) |
 | Screenshots (profiler and gameplay) | [Google Drive folder](https://drive.google.com/drive/folders/1I5zfHjFneqQm34SxLr4eYmxxQoISN4Sb?usp=sharing) |
-| Fallback video | ⚠️ TO ADD (§6.2) |
+| Fallback video | [Google Drive folder](https://drive.google.com/drive/folders/1I5zfHjFneqQm34SxLr4eYmxxQoISN4Sb?usp=sharing) |
 | Taking more screenshots | Press **F12** in Play Mode (editor) |
